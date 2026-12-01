@@ -251,6 +251,8 @@ section{padding-block:84px;border-top:1px solid var(--line);background:rgba(6,11
 .copy{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--accent-fg);border:0;padding:0 22px;cursor:pointer;min-height:52px}
 .copy:hover{opacity:.9}
 .mailto{margin-top:16px;display:inline-block;color:var(--fg);font-size:.95rem;opacity:.8}
+.contact p.demo{margin:22px 0 0;opacity:1}
+footer a{color:inherit}
 
 footer{background:rgba(6,11,18,.92);color:var(--muted);padding-block:30px 40px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
@@ -591,6 +593,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
       <button class="copy" id="copy" type="button">Copy address</button>
     </div>
     <a class="mailto" href="mailto:hello@sterzo.app">Or open your email app</a>
+    <!-- PLACEHOLDER: replace FORM_ID with the real Tally form id. Link-out only; no Tally script is embedded, so the site stays cookie-free. -->
+    <p class="demo"><a class="btn pri" id="demo" href="https://tally.so/r/FORM_ID?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a></p>
   </div>
 </section>
 
@@ -599,8 +603,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
     <span>© 2026 Sterzo Systems, LLC</span>
     <span>Ruota, Rifinito, Stima and Valvola are products of Sterzo Systems, LLC.</span>
     <span>Meta, Facebook, Instagram and Marketplace are trademarks of Meta Platforms, Inc. Sterzo Systems is not affiliated with or endorsed by Meta.</span>
+    <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
   </div>
 </footer>
+<script>
+// Pass the campaign tag from this page's own link (?campaign=... or utm_campaign) to the form link. No personal data.
+(function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign'),a=document.getElementById('demo');if(a&&c)a.href+='&campaign='+encodeURIComponent(c.slice(0,60))}catch(e){}})();
+</script>
 
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shname" hidden>
   <div class="shbar">

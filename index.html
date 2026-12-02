@@ -258,6 +258,22 @@ footer{background:rgba(6,11,18,.92);color:var(--muted);padding-block:30px 40px;b
 footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.nebula::before,.nebula::after{animation:none}.plate .sheen{display:none}.sheet.open #shbody>*{animation:none}.sheet,.herotext,.dock,.hint,.plate,.prod{transition:none}}
+/* selling rewrite (Dec 2026): appended rules only */
+.tile.on{box-shadow:inset 0 2px 0 var(--live)}
+.band{margin-top:28px;border:1.5px solid var(--live);background:rgba(79,209,161,.07);padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;margin:0}
+.band p{margin:8px 0 0;color:var(--muted)}
+.hub .ln.on{stroke:var(--live);stroke-dasharray:none;stroke-width:2.4}
+.soon{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1.5px dashed var(--muted)}
+.soon li{background:var(--surface);padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.soon .chip{align-self:flex-start}
+.soon h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:1;margin:4px 0 0;letter-spacing:.02em}
+.soon p{margin:0;font-size:.96rem;color:var(--muted)}
+.contact .mail{margin-top:22px}
+.mailto{padding-block:12px}
+footer a{display:inline-block;min-height:44px;line-height:44px}
+.build .tile:last-child:nth-child(3n+1){grid-column:1/-1}
+@media(max-width:640px){.soon{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,9 +301,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
       <div class="herotext">
         <p class="eyebrow mono"><b></b>Sterzo Systems, LLC · Florida<span class="eb-x"> · est. 2026</span></p>
         <h1>Dealer software, built by a <em>dealer.</em></h1>
-        <p class="lede">The tools an independent used-car lot uses every day. A CRM and a reconditioning tracker now, valuation and service in development, and a plan to join them into one system.</p>
+        <p class="lede">The tools an independent used-car lot uses every day. A CRM/DMS that works your leads and texts your shoppers, reconditioning on the same system, and valuation and service on the way.</p>
         <div class="cta">
-          <a class="btn pri" href="#contact">Say hello</a>
+          <a class="btn pri" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a>
           <a class="btn" href="#products">See what we make</a>
         </div>
       </div>
@@ -306,54 +322,150 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
       <div class="sec-head">
         <div class="mono">What we make</div>
         <div>
-          <h2>Four tools. Each one marked with where it really stands.</h2>
-          <p>Status labels are literal. If it says in development, you cannot use it yet.</p>
+          <h2>Run the whole lot from one place.</h2>
+          <p>Two tools running on a dealer’s lot today. Two more in development.</p>
         </div>
       </div>
 
       <div class="prods">
         <article class="prod" data-id="ruota">
-          <div class="top"><span class="mono">01 · CRM</span><span class="chip live">Live</span></div>
+          <div class="top"><span class="mono">01 · CRM/DMS</span><span class="chip live">Live</span></div>
           <h3>Ruota</h3>
           <p class="gloss">ruota (it.) the wheel</p>
-          <p class="what">A customer and inventory CRM for independent dealers. It keeps every shopper, every car and every follow-up in one place.</p>
+          <p class="what">The CRM/DMS for independent dealers. Every lead, every shopper and every car in one place, with an AI sales assistant that texts your shoppers back, pushes for the visit and tells your team who to work next.</p>
           <ul>
-            <li>A wanted list that records what shoppers are looking for</li>
-            <li>“Who wants this car” matches a vehicle to shoppers already waiting</li>
-            <li>A board that shows where every lead stands</li>
+            <li>Leads from your providers land in one list, scored as they arrive</li>
+            <li>Every score comes with the reason and the next step</li>
+            <li>Two-way texting with your shoppers, right on the lead</li>
+            <li>An AI assistant that answers routine questions by text and pushes for the visit and the test drive</li>
+            <li>Loud alerts, and a phone call when a lead sits unclaimed</li>
+            <li>Inventory, a wanted list and “who wants this car” matching</li>
             <li>Your dealership website, hosted by us and fed by your inventory</li>
-            <li>Two-step sign-in for managers</li>
           </ul>
-          <p class="foot">Our first outside pilot dealer is getting set up now.</p>
+          <p class="foot">Live on a dealer’s lot today.</p>
         </article>
 
         <article class="prod" data-id="rifinito">
           <div class="top"><span class="mono">02 · Reconditioning</span><span class="chip live">Live · in daily use</span></div>
           <h3>Rifinito</h3>
           <p class="gloss">rifinito (it.) finished, refined</p>
-          <p class="what">Check-in and reconditioning for the lot. It follows each car from the day it arrives to the day it is ready to sell.</p>
+          <p class="what">Check-in and reconditioning for the lot. Know where every car is, what it needs and who has it, from the day it arrives to the day it is ready to sell.</p>
           <ul>
-            <li>Check a car in the day it arrives</li>
-            <li>See reconditioning progress car by car</li>
+            <li>Check a car in with a VIN scan the day it arrives</li>
+            <li>A damage checklist on every check-in</li>
+            <li>Job requests emailed to your departments and vendors</li>
+            <li>A fleet board that shows every car’s progress</li>
           </ul>
-          <p class="foot">Used on our own lot every day.</p>
+          <p class="foot">Used on a dealer’s lot every day.</p>
         </article>
 
         <article class="prod ghost" data-id="stima">
           <div class="top"><span class="mono">03 · Valuation</span><span class="chip dev">In development</span></div>
           <h3>Stima</h3>
           <p class="gloss">stima (it.) estimate</p>
-          <p class="what">A tool for valuing the cars you take in. It is not connected to Ruota yet and you cannot use it today.</p>
-          <p class="foot">We will say here when that changes.</p>
+          <p class="what">Appraisal for the cars you take in, so every trade and every purchase starts from a number you trust.</p>
+          <p class="foot">In development. Ask about it on your demo.</p>
         </article>
 
         <article class="prod ghost" data-id="valvola">
           <div class="top"><span class="mono">04 · Service</span><span class="chip dev">In development</span></div>
           <h3>Valvola</h3>
           <p class="gloss">valvola (it.) valve</p>
-          <p class="what">Service department software for a shop or a dealership: repair orders, technician inspections and customer approvals. It is being designed now and you cannot use it today.</p>
-          <p class="foot">Meant to run on its own or alongside the rest.</p>
+          <p class="what">Service department software for a shop or a dealership: repair orders, technician inspections and customer approvals.</p>
+          <p class="foot">In development. Built to run on its own or with the rest.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="mono">Working today</div>
+        <div>
+          <h2>What it does for your store right now.</h2>
+          <p>Everything on this board is live.</p>
+        </div>
+      </div>
+
+      <div class="build">
+        <article class="tile on">
+          <div class="top"><span class="mono">Leads</span><span class="chip live">Live</span></div>
+          <h3>Every lead, one list</h3>
+          <p>The lead emails your providers already send land in Ruota by themselves. Walk-ins and phone-ups go in with a few taps, and your existing list comes in by import.</p>
+          <div class="rule-line">Nothing sits in an inbox</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">AI scoring</span><span class="chip live">Live</span></div>
+          <h3>Know who to call first</h3>
+          <p>Ruota scores and ranks every lead and gives the reason in plain words. A board shows where each one stands, so your team starts the day on the hottest buyers.</p>
+          <div class="rule-line">A score you can check</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Next step</span><span class="chip live">Live</span></div>
+          <h3>It tells you the next move</h3>
+          <p>On every lead, Ruota asks your salesperson for the one thing it needs to move the deal forward, then updates the lead with the answer.</p>
+          <div class="rule-line">One question at a time</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Texting</span><span class="chip live">Live</span></div>
+          <h3>Text shoppers from Ruota</h3>
+          <p>Send and receive texts on the lead, from your store’s own number. Every conversation stays on the record, and a STOP is always honored.</p>
+          <div class="rule-line">The whole thread in one place</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">AI sales assistant</span><span class="chip live">Live</span></div>
+          <h3>Answers shoppers for you</h3>
+          <p>Ruota answers routine questions by text from the facts on each car, pushes for the visit and the test drive, and never negotiates price. When a shopper needs a person, it gets your rep, loudly.</p>
+          <div class="rule-line">Works the lead after hours</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Alerts</span><span class="chip live">Live</span></div>
+          <h3>Loud when it needs you</h3>
+          <p>A new lead or a question for the team hits their phones as an alert. If nobody claims a lead in 15 minutes, Ruota calls your salesperson.</p>
+          <div class="rule-line">No lead waits quietly</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Inventory</span><span class="chip live">Live</span></div>
+          <h3>Every car, matched to a buyer</h3>
+          <p>Your inventory lives in Ruota. A wanted list records what shoppers ask for, and “who wants this car” matches a new arrival to the people already waiting on it.</p>
+          <div class="rule-line">Buyers waiting on the right car</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Websites</span><span class="chip live">Live</span></div>
+          <h3>Your website, hosted</h3>
+          <p>We host your dealership’s website. Your inventory shows up on it from Ruota, and every form fill lands in your CRM as a lead.</p>
+          <div class="rule-line">One place for site and leads</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Recon</span><span class="chip live">Live</span></div>
+          <h3>Check-in to frontline</h3>
+          <p>Rifinito checks each car in, sends the work to the right department or vendor, and shows its progress until it is ready to sell.</p>
+          <div class="rule-line">Know where every car is</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Security</span><span class="chip live">Live</span></div>
+          <h3>Locked down, on the record</h3>
+          <p>Each dealer’s data is kept separate from every other dealer’s. Managers sign in with a two-step code. Every lead carries a texting consent record, and a STOP is always honored.</p>
+          <div class="rule-line">Your data stays yours</div>
+        </article>
+      </div>
+
+      <div class="band">
+        <div>
+          <h3>See it work a real lead.</h3>
+          <p>A live walkthrough of Ruota and Rifinito, with a person who runs a lot.</p>
+        </div>
+        <a class="btn pri" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a>
       </div>
     </div>
   </section>
@@ -361,32 +473,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
   <section id="one">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">The plan</div>
+        <div class="mono">The system</div>
         <div>
           <h2>One system for the whole dealership.</h2>
-          <p>This is the direction we are building toward. It is a plan, and the diagram shows connections we have not finished.</p>
+          <p>Ruota is the center. Everything else connects to it.</p>
         </div>
       </div>
 
       <div class="one">
         <div class="one-copy">
           <p class="big">A dealership runs sales, service, reconditioning and appraisals in separate programs that do not talk to each other. Staff retype the same customer and the same car again and again.</p>
-          <p>We plan to bring all of it into one platform. Ruota sits in the middle as the record of every customer and every car, and the other tools connect to it. We build it with AI coding agents, so every part is written to fit the rest.</p>
+          <p>Sterzo puts it in one place. Ruota holds the record of every customer and every car, and the other tools plug into it.</p>
           <ul class="pts">
-            <li><b>One record</b><span>A customer and a car are entered once and follow the deal from the first lead to the service lane.</span></li>
-            <li><b>Agents do the busywork</b><span>Drafting follow-ups, summarizing a day and flagging a car that has sat too long. A person approves what goes out, and anything automatic stays off until the dealer switches it on.</span></li>
-            <li><b>Take what you need</b><span>Use one piece on its own or put several together. A shop with only a service department should not have to buy a sales system.</span></li>
+            <li><b>One record</b><span>A customer and a car are entered once and follow the deal from the first lead forward.</span></li>
+            <li><b>The AI does the busywork</b><span>Scoring leads, answering routine texts and flagging what needs a person. Price, trade and anything sensitive go to your team.</span></li>
+            <li><b>Take what you need</b><span>Use one piece on its own or put several together.</span></li>
           </ul>
         </div>
 
-        <figure class="hub" aria-label="Diagram: Ruota at the center, connected to Rifinito, Stima and Valvola">
+        <figure class="hub" aria-label="Diagram: Ruota at the center, connected to Rifinito today, with Stima and Valvola being built">
           <svg viewBox="0 0 600 400" aria-hidden="true">
-            <path class="ln" d="M300 200 L110 80"/>
+            <path class="ln on" d="M300 200 L110 80"/>
             <path class="ln" d="M300 200 L490 80"/>
             <path class="ln" d="M300 200 L300 330"/>
             <circle class="core" cx="300" cy="200" r="64"/>
             <text class="core-t" x="300" y="203">Ruota</text>
-            <text class="core-s" x="300" y="224">CRM</text>
+            <text class="core-s" x="300" y="224">CRM/DMS</text>
             <rect class="node" x="30" y="46" width="160" height="68"/>
             <text class="nt" x="110" y="78">Rifinito</text>
             <text class="ns" x="110" y="98">Reconditioning</text>
@@ -397,106 +509,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
             <text class="nt" x="300" y="354">Valvola</text>
             <text class="ns" x="300" y="374">Service</text>
           </svg>
-          <figcaption>Dashed lines are connections we plan to build.</figcaption>
+          <figcaption>The solid green line is connected today. Dashed lines are being built.</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="build">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="mono">What we are building toward</div>
-        <div>
-          <h2>Helpers for every corner of the lot.</h2>
-          <p>Some of this works today. Most of it is planned. Each tile says which. Nothing reaches your customers unless you allow it.</p>
-        </div>
-      </div>
-
-      <div class="build">
-        <article class="tile">
-          <div class="top"><span class="mono">Websites</span><span class="chip live">Live</span></div>
-          <h3>Hosted dealer websites</h3>
-          <p>We can host your dealership's website too. Your inventory shows up on it from Ruota, and every form fill lands in your CRM as a lead.</p>
-          <div class="rule-line">One place for site and leads</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">AI Sales</span><span class="chip dev">Partly live</span></div>
-          <h3>Who to call first</h3>
-          <p>Scores each lead, explains why, and suggests the next step. Call lists and after-hours replies are planned.</p>
-          <div class="rule-line">Today a person sends every reply</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Leads</span><span class="chip dev">Planned</span></div>
-          <h3>Every lead in one place</h3>
-          <p>Your lead providers will send a copy of each lead to Ruota, so leads from every site land in one list and get scored right away.</p>
-          <div class="rule-line">Your own inbox keeps its copy</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Desking</span><span class="chip dev">Planned</span></div>
-          <h3>Desk a deal</h3>
-          <p>Work the numbers on a deal, roll to a payment, save quotes, and show the customer a clean side-by-side of their options. A deal sheet goes to the DMS you already use.</p>
-          <div class="rule-line">Managers set the limits</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Buyer</span><span class="chip dev">Planned</span></div>
-          <h3>What to buy next</h3>
-          <p>A buy list built from what your shoppers keep asking for, with where to look for it, such as auctions, other dealers and private sellers.</p>
-          <div class="rule-line">You place every bid</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Meta</span><span class="chip dev">Planned</span></div>
-          <h3>Facebook and Instagram</h3>
-          <p>Posts and car-specific ads on Meta's platforms, built around Meta's advertising and AI tools, inside a monthly limit the dealer sets. An ad pauses when the car sells.</p>
-          <div class="rule-line">A manager approves every ad</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Marketplace</span><span class="chip dev">Planned</span></div>
-          <h3>Marketplace listings</h3>
-          <p>Fills in a Facebook Marketplace listing from the car's record, in your salesperson's own browser, and stops before Post. Replies come back as leads.</p>
-          <div class="rule-line">Your rep presses Post</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Market</span><span class="chip dev">Planned</span></div>
-          <h3>Market tracking</h3>
-          <p>Watches what similar cars are asking and selling for around you, using licensed market data, so pricing and buying decisions start from facts.</p>
-          <div class="rule-line">Data you can name the source of</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Campaigns</span><span class="chip dev">Planned</span></div>
-          <h3>Email to your own list</h3>
-          <p>New-arrival emails and follow-ups to shoppers who opted in, with an unsubscribe link on every one.</p>
-          <div class="rule-line">A person approves every send</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Calls and texts</span><span class="chip dev">Planned</span></div>
-          <h3>Reach people fast</h3>
-          <p>Texting and email from inside Ruota, plus voice follow-up. Each dealer will choose whether replies wait for a person or go out on their own after hours, and emails will come from your own domain under your rep's name. Only after consent records, carrier registration and legal review are in place.</p>
-          <div class="rule-line">Off until a dealer switches it on</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Moving over</span><span class="chip dev">Planned</span></div>
-          <h3>Bring your data with you</h3>
-          <p>Imports from the CRM you use today, so switching does not mean starting over.</p>
-          <div class="rule-line">Switching should not hurt</div>
-        </article>
-
-        <article class="tile">
-          <div class="top"><span class="mono">Security</span><span class="chip live">Live</span></div>
-          <h3>Locked down by default</h3>
-          <p>Each dealer's data is kept separate from every other dealer's, and managers sign in with a two-step code from an authenticator app.</p>
-          <div class="rule-line">Your data stays yours</div>
-        </article>
       </div>
     </div>
   </section>
@@ -504,71 +518,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
   <section id="road">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">Where we are going</div>
+        <div class="mono">Being built</div>
         <div>
-          <h2>Small steps, in order, with no dates we cannot keep.</h2>
+          <h2>More on the way.</h2>
+          <p>What is next for Ruota and the rest of the system.</p>
         </div>
       </div>
 
-      <div class="road">
-        <div>
-          <div class="mono">Now</div>
-          <h3>On the lot</h3>
-          <ul>
-            <li>Ruota and Rifinito running in a working dealership</li>
-            <li>Our first outside pilot dealer getting set up</li>
-            <li>Learning from the people who use them on a real day</li>
-          </ul>
-        </div>
-        <div>
-          <div class="mono">Next</div>
-          <h3>Pilot dealers</h3>
-          <ul>
-            <li>More pilot dealers on Ruota</li>
-            <li>Every lead from every provider landing in Ruota</li>
-            <li>Desking: payments, quotes and a customer view</li>
-            <li>Data export for dealer admins</li>
-          </ul>
-        </div>
-        <div>
-          <div class="mono">Later</div>
-          <h3>Planned</h3>
-          <ul>
-            <li>Stima, connected to the cars you take in</li>
-            <li>Valvola for the service department</li>
-            <li>The tools joined into one system around Ruota</li>
-            <li>Texting and email inside Ruota, with customer consent</li>
-            <li>Automatic after-hours replies, for dealers who switch them on</li>
-            <li>Facebook and Instagram posts and ads, Marketplace listings and market tracking</li>
-          </ul>
-        </div>
-      </div>
-      <p class="road-note">Planned means planned. Nothing in the last two columns is available yet.</p>
+      <ul class="soon">
+        <li><span class="chip dev">Being built</span><h3>Desking</h3><p>Work the numbers, roll to a payment and save quotes.</p></li>
+        <li><span class="chip dev">Being built</span><h3>Calls on the lead</h3><p>Call recordings and transcripts on the lead.</p></li>
+        <li><span class="chip dev">Being built</span><h3>Marketplace and social</h3><p>Facebook Marketplace listing prep, with posts and ads built around Meta’s advertising tools.</p></li>
+        <li><span class="chip dev">Being built</span><h3>Market tracking</h3><p>What similar cars ask and sell for near you, from licensed market data.</p></li>
+      </ul>
     </div>
   </section>
 
   <section id="how">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">What we want</div>
+        <div class="mono">Why Sterzo</div>
         <div>
-          <h2>Software that works the way a lot works.</h2>
-          <p>We want independent dealers to have tools as good as the big groups use, built around how a small lot actually runs.</p>
+          <h2>Built by a dealer, for dealers.</h2>
+          <p>Independent dealers deserve tools as good as the big groups use, built around how a lot actually runs.</p>
         </div>
       </div>
 
       <div class="rules">
         <div class="rule">
-          <h3>You decide what goes out.</h3>
-          <p>Our tools can draft. A person approves and sends, and anything automatic stays off until you switch it on, after consent and legal review are in place.</p>
-        </div>
-        <div class="rule">
-          <h3>Only what we can back up.</h3>
-          <p>No made-up numbers, no invented reviews, no claims about a car that nobody checked.</p>
-        </div>
-        <div class="rule">
           <h3>Built where it is used.</h3>
           <p>The people writing the software also work a dealership. If a screen is slow on a busy Saturday, we feel it first.</p>
+        </div>
+        <div class="rule">
+          <h3>You stay in charge.</h3>
+          <p>Ruota handles the routine. Your people decide price, trade and anything that needs judgment, and automatic replies can be switched off any time.</p>
+        </div>
+        <div class="rule">
+          <h3>Nothing made up.</h3>
+          <p>No claim about a car that nobody checked. Not from a rep in a hurry, and not from the AI.</p>
         </div>
       </div>
 
@@ -586,14 +573,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="mono">Contact</div>
-    <h2>Run a lot? Let’s talk.</h2>
-    <p>Tell us about your dealership and what slows it down. A real person will reply.</p>
+    <h2>See it run on a real lot.</h2>
+    <p>Tell us about your store. We will walk you through Ruota and Rifinito on a live system, and a real person will answer your questions.</p>
+    <p class="demo"><a class="btn pri" id="demo" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a></p>
     <div class="mail">
       <div class="addr" id="addr">hello@sterzo.app</div>
       <button class="copy" id="copy" type="button">Copy address</button>
     </div>
     <a class="mailto" href="mailto:hello@sterzo.app">Or open your email app</a>
-    <p class="demo"><a class="btn pri" id="demo" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a></p>
   </div>
 </section>
 

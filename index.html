@@ -418,9 +418,23 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
         </article>
 
         <article class="tile on">
+          <div class="top"><span class="mono">Email</span><span class="chip live">Live</span></div>
+          <h3>Email from the lead</h3>
+          <p>Send an email to a shopper right from the lead. Their replies land back on the lead.</p>
+          <div class="rule-line">Replies land on the lead</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Calling</span><span class="chip live">Live</span></div>
+          <h3>Call from the lead</h3>
+          <p>Call a shopper right from the lead. Callbacks land on the lead too.</p>
+          <div class="rule-line">Callbacks land on the lead</div>
+        </article>
+
+        <article class="tile on">
           <div class="top"><span class="mono">AI sales assistant</span><span class="chip live">Live</span></div>
           <h3>Answers shoppers for you</h3>
-          <p>Ruota answers routine questions by text from the facts on each car, pushes for the visit and the test drive, and never negotiates price. When a shopper needs a person, it gets your rep, loudly.</p>
+          <p>AI drafts the reply and pushes for the visit and the test drive. You read it and send it.</p>
           <div class="rule-line">Works the lead after hours</div>
         </article>
 
@@ -434,12 +448,19 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
         <article class="tile on">
           <div class="top"><span class="mono">Inventory</span><span class="chip live">Live</span></div>
           <h3>Every car, matched to a buyer</h3>
-          <p>Your inventory lives in Ruota. A wanted list records what shoppers ask for, and “who wants this car” matches a new arrival to the people already waiting on it.</p>
+          <p>Your inventory lives in Ruota, with a daily import from your existing system. A wanted list records what shoppers ask for, and “who wants this car” matches a new arrival to the people already waiting on it.</p>
           <div class="rule-line">Buyers waiting on the right car</div>
         </article>
 
         <article class="tile on">
-          <div class="top"><span class="mono">Websites</span><span class="chip live">Live</span></div>
+          <div class="top"><span class="mono">Marketplace</span><span class="chip live">Live</span></div>
+          <h3>Marketplace listings</h3>
+          <p>Marketplace listing helper with tracking of what you posted.</p>
+          <div class="rule-line">Know what you posted</div>
+        </article>
+
+        <article class="tile on">
+          <div class="top"><span class="mono">Websites</span><span class="chip live">Ready</span></div>
           <h3>Your website, hosted</h3>
           <p>We host your dealership’s website. Your inventory shows up on it from Ruota, and every form fill lands in your CRM as a lead.</p>
           <div class="rule-line">One place for site and leads</div>
@@ -528,7 +549,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
       <ul class="soon">
         <li><span class="chip dev">Being built</span><h3>Desking</h3><p>Work the numbers, roll to a payment and save quotes.</p></li>
         <li><span class="chip dev">Being built</span><h3>Calls on the lead</h3><p>Call recordings and transcripts on the lead.</p></li>
-        <li><span class="chip dev">Being built</span><h3>Marketplace and social</h3><p>Facebook Marketplace listing prep, with posts and ads built around Meta’s advertising tools.</p></li>
+        <li><span class="chip dev">Being built</span><h3>Social</h3><p>Posts and ads, built around Meta’s advertising tools.</p></li>
         <li><span class="chip dev">Being built</span><h3>Market tracking</h3><p>What similar cars ask and sell for near you, from licensed market data.</p></li>
       </ul>
     </div>
@@ -593,8 +614,8 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
   </div>
 </footer>
 <script>
-// Pass the campaign tag from this page's own link (?campaign=... or utm_campaign) to the form link. No personal data.
-(function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign'),a=document.getElementById('demo');if(a&&c)a.href+='&campaign='+encodeURIComponent(c.slice(0,60))}catch(e){}})();
+// Pass the campaign tag from this page's own link (?campaign=... or utm_campaign) to every Book a demo link. No personal data.
+(function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign');if(!c)return;[].forEach.call(document.querySelectorAll('a[href^="https://tally.so/r/aOY21B"]'),function(a){a.href+='&campaign='+encodeURIComponent(c.slice(0,60))})}catch(e){}})();
 </script>
 
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shname" hidden>

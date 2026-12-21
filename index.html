@@ -301,7 +301,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
       <div class="herotext">
         <p class="eyebrow mono"><b></b>Sterzo Systems, LLC · Florida<span class="eb-x"> · est. 2026</span></p>
         <h1>Dealer software, built by a <em>dealer.</em></h1>
-        <p class="lede">The tools an independent used-car lot uses every day. A CRM/DMS that works your leads and texts your shoppers, reconditioning on the same system, and valuation and service on the way.</p>
+        <p class="lede">The tools an independent used-car lot uses every day. A sales platform that works your leads and texts your shoppers, reconditioning on the same system, and valuation and service on the way.</p>
         <div class="cta">
           <a class="btn pri" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a>
           <a class="btn" href="#products">See what we make</a>
@@ -329,10 +329,10 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 
       <div class="prods">
         <article class="prod" data-id="ruota">
-          <div class="top"><span class="mono">01 · CRM/DMS</span><span class="chip live">Live</span></div>
+          <div class="top"><span class="mono">01 · Sales platform</span><span class="chip live">Live</span></div>
           <h3>Ruota</h3>
           <p class="gloss">ruota (it.) the wheel</p>
-          <p class="what">The CRM/DMS for independent dealers. Every lead, every shopper and every car in one place, with an AI sales assistant that drafts your replies to shoppers, pushes for the visit and tells your team who to work next.</p>
+          <p class="what">The sales platform for independent dealers. Every lead, every shopper and every car in one place, with an AI sales assistant that drafts your replies to shoppers, pushes for the visit and tells your team who to work next.</p>
           <ul>
             <li>Leads from your providers land in one list, scored as they arrive</li>
             <li>Every score comes with the reason and the next step</li>
@@ -462,7 +462,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
         <article class="tile on">
           <div class="top"><span class="mono">Websites</span><span class="chip live">Ready</span></div>
           <h3>Your website, hosted</h3>
-          <p>We host your dealership’s website. Your inventory shows up on it from Ruota, and every form fill lands in your CRM as a lead.</p>
+          <p>We host your dealership’s website. Your inventory shows up on it from Ruota, and every form fill lands in Ruota as a lead.</p>
           <div class="rule-line">One place for site and leads</div>
         </article>
 
@@ -519,7 +519,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
             <path class="ln" d="M300 200 L300 330"/>
             <circle class="core" cx="300" cy="200" r="64"/>
             <text class="core-t" x="300" y="203">Ruota</text>
-            <text class="core-s" x="300" y="224">CRM/DMS</text>
+            <text class="core-s" x="300" y="224">Sales platform</text>
             <rect class="node" x="30" y="46" width="160" height="68"/>
             <text class="nt" x="110" y="78">Rifinito</text>
             <text class="ns" x="110" y="98">Reconditioning</text>
@@ -615,7 +615,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 </footer>
 <script>
 // Pass the campaign tag from this page's own link (?campaign=... or utm_campaign) to every Book a demo link. No personal data.
-(function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign');if(!c)return;[].forEach.call(document.querySelectorAll('a[href^="https://tally.so/r/aOY21B"]'),function(a){a.href+='&campaign='+encodeURIComponent(c.slice(0,60))})}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign');if(!c)return;[].forEach.call(document.querySelectorAll('a[href^="https://tally.so/r/aOY21B"]'),function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'campaign='+encodeURIComponent(c.slice(0,60))})}catch(e){}})();
 </script>
 
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shname" hidden>
@@ -639,7 +639,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 
   var ART={};[].forEach.call(document.querySelectorAll('.prod[data-id]'),function(a){ART[a.getAttribute('data-id')]=a});
   var DEF=[
-    {id:'ruota',core:true,short:'The CRM at the center'},
+    {id:'ruota',core:true,short:'The sales platform at the center'},
     {id:'rifinito',ring:0,th:3.6,short:'Check-in and reconditioning'},
     {id:'stima',ring:1,th:1.15,short:'Valuation for the cars you take in'},
     {id:'valvola',ring:2,th:5.0,short:'Service department software'}

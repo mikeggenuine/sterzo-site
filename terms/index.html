@@ -46,6 +46,8 @@ footer{color:var(--muted);padding-block:30px 40px;border-top:1px solid var(--lin
 footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--fg)}
+/* phones and tablets: nothing under 12px, 44px tap targets */
+@media(max-width:899px),(max-height:500px) and (pointer:coarse){.mono,footer .wrap,nav a.l{font-size:.75rem}.mark,nav a.l{display:inline-flex;align-items:center;min-height:44px}footer a{display:inline-block;min-width:44px;min-height:44px;line-height:44px;text-align:center}}
 </style>
 </head>
 <body>

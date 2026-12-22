@@ -123,9 +123,7 @@ h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px rgba(138,162,25
   .plate .pn{font-size:1.5rem}
   .plate p{display:none}
   .plate .cat{display:none}
-  .plate .n,.plate .st,.hint,.note{font-size:.69rem}
   .note{text-align:left;margin-top:8px}
-  .sdock button{min-height:44px}
 }
 @media(max-height:760px) and (max-width:899px){h1{max-width:none;font-size:clamp(2.1rem,9.6vw,2.6rem)}.eyebrow{margin-bottom:8px}}
 @media(max-width:899px){.hint .long{display:none}}
@@ -280,9 +278,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:
 footer a{display:inline-block;min-height:44px;line-height:44px}
 .build .tile:last-child:nth-child(3n+1){grid-column:1/-1}
 @media(max-width:640px){.soon{grid-template-columns:1fr}}
+
+/* phone and tablet fixes: kept last so they win over the rules above */
+.skip{position:fixed;left:12px;top:12px;z-index:40;transform:translateY(-200%);opacity:0;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 18px}
+.skip:focus{transform:none;opacity:1}
+#content:focus{outline:0}
+.hub svg.sm,.bar{display:none}
+/* tall phones: keep the deck its full size */
+@media(max-width:560px) and (min-height:780px){.field{grid-template-rows:auto minmax(264px,1fr)}.slot{min-height:264px}}
+/* small screens: nothing under 12px, 44px tap targets */
+@media(max-width:899px),(max-height:500px) and (pointer:coarse){
+  .mono,.chip,.gloss,.tile .rule-line,.names span,.hub figcaption,footer .wrap,.shx,.sdock button,.shbtn,nav a.l,.plate .n,.plate .st,.hint,.note{font-size:.75rem}
+  .sdock button{min-height:44px}
+  footer a{min-width:44px;text-align:center}
+  .one{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hub{width:100%;max-width:720px;justify-self:center}
+}
+/* narrow screens get an upright copy of the diagram, so its labels stay readable */
+@media(max-width:760px){
+  .hub svg.wide{display:none}
+  .hub svg.sm{display:block;max-width:340px;margin:0 auto}
+  .hub svg.sm .core-s,.hub svg.sm .ns{font-size:13px;letter-spacing:.04em}
+}
+/* tablets */
+@media(min-width:561px) and (max-width:899px) and (min-height:501px){
+  h1{max-width:18ch;font-size:clamp(3rem,7.4vw,3.8rem)}
+  .cta .btn.pri{flex:0 1 auto;min-width:280px}
+  .slot{max-height:520px}
+  .plates{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* phones: Book a demo bar */
+@media(max-width:560px),(max-height:500px) and (pointer:coarse){
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:8px max(20px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:rgba(6,11,18,.96);border-top:1px solid var(--line);visibility:hidden;transform:translateY(100%);transition:transform .25s,visibility .25s}
+  .bar.on{visibility:visible;transform:none}
+  .bar .btn.pri{display:block;text-align:center;min-height:48px;box-shadow:none}
+  body.is-open .bar{display:none}
+  html.has-bar{scroll-padding-bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <div class="nebula" aria-hidden="true"></div>
 <canvas class="deck" id="deck" aria-hidden="true"></canvas>
 
@@ -304,7 +341,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
     </header>
 
     <div class="wrap field">
-      <div class="herotext">
+      <div class="herotext" id="content" tabindex="-1">
         <p class="eyebrow mono"><b></b>Sterzo Systems, LLC · Florida<span class="eb-x"> · est. 2026</span></p>
         <h1>Dealer software, built by a <em>dealer.</em></h1>
         <p class="lede">The tools an independent used-car lot uses every day. A sales platform that works your leads and texts your shoppers, reconditioning on the same system, and valuation and service on the way.</p>
@@ -519,7 +556,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
         </div>
 
         <figure class="hub" aria-label="Diagram: Ruota at the center, connected to Rifinito today, with Stima and Valvola being built">
-          <svg viewBox="0 0 600 400" aria-hidden="true">
+          <svg class="wide" viewBox="0 0 600 400" aria-hidden="true">
             <path class="ln on" d="M300 200 L110 80"/>
             <path class="ln" d="M300 200 L490 80"/>
             <path class="ln" d="M300 200 L300 330"/>
@@ -535,6 +572,23 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
             <rect class="node" x="220" y="322" width="160" height="68"/>
             <text class="nt" x="300" y="354">Valvola</text>
             <text class="ns" x="300" y="374">Service</text>
+          </svg>
+          <svg class="sm" viewBox="0 0 260 330" aria-hidden="true">
+            <path class="ln on" d="M130 165 L64 40"/>
+            <path class="ln" d="M130 165 L196 40"/>
+            <path class="ln" d="M130 165 L130 291"/>
+            <circle class="core" cx="130" cy="165" r="70"/>
+            <text class="core-t" x="130" y="168">Ruota</text>
+            <text class="core-s" x="130" y="190">Sales platform</text>
+            <rect class="node" x="1" y="8" width="126" height="64"/>
+            <text class="nt" x="64" y="40">Rifinito</text>
+            <text class="ns" x="64" y="61">Reconditioning</text>
+            <rect class="node" x="133" y="8" width="126" height="64"/>
+            <text class="nt" x="196" y="40">Stima</text>
+            <text class="ns" x="196" y="61">Valuation</text>
+            <rect class="node" x="67" y="259" width="126" height="64"/>
+            <text class="nt" x="130" y="291">Valvola</text>
+            <text class="ns" x="130" y="312">Service</text>
           </svg>
           <figcaption>The solid green line is connected today. Dashed lines are being built.</figcaption>
         </figure>
@@ -619,6 +673,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
     <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
   </div>
 </footer>
+<div class="bar" id="bar"><a class="btn pri" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo</a></div>
 <script>
 // Pass the campaign tag from this page's own link (?campaign=... or utm_campaign) to every Book a demo link. No personal data.
 (function(){try{var q=new URLSearchParams(location.search),c=q.get('campaign')||q.get('utm_campaign');if(!c)return;[].forEach.call(document.querySelectorAll('a[href^="https://tally.so/r/aOY21B"]'),function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'campaign='+encodeURIComponent(c.slice(0,60))})}catch(e){}})();
@@ -641,7 +696,8 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
       sheet=document.getElementById('sheet'),shBody=document.getElementById('shbody'),shx=document.getElementById('shx'),
       sdock=document.getElementById('sdock'),platesEl=document.getElementById('plates');
   if(!cv||!stage||!slot||!cv.getContext||!sheet||!shBody||!shx||!sdock||!platesEl)return;
-  var ctx=cv.getContext('2d'),mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ctx=cv.getContext('2d'),mq=window.matchMedia('(prefers-reduced-motion: reduce)'),
+      sm=window.matchMedia('(max-width: 899px), (max-height: 500px) and (pointer: coarse)');
 
   var ART={};[].forEach.call(document.querySelectorAll('.prod[data-id]'),function(a){ART[a.getAttribute('data-id')]=a});
   var DEF=[
@@ -886,7 +942,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
     ctx.lineWidth=1;
 
     // stations: spokes into the core, then the station
-    var fs=Math.round(12*Math.min(1.25,u)*(1+z*.4));
+    var fs=Math.round(12*Math.min(1.25,u)*(1+z*.4));if(sm.matches&&fs<12)fs=12;
     OUT.forEach(function(pr,pi){q=projTo(pr.o,pr);pr.sx=q.x;pr.sy=q.y;pr.sz=q.z;pr.occ=occOf(pr);pr.fz=frontOf(pr);
       var isSel=openId&&sel===pr,dim=openId?(isSel?1:.3):1,sp=pr.live?SP.mint:SP.amb,col=pr.live?'79,209,161':'229,181,74',dep=(q.z+1)/2;
       al=fade*dim*(.4+.6*dep)*(1-.8*pr.occ)*pr.ig;
@@ -1043,7 +1099,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     if(fade<=0.01)return;
     ctx.globalCompositeOperation='source-over';ctx.lineCap='round';ctx.lineJoin='round';
-    var fs=Math.round(12*Math.min(1.25,u)*(1+z*.4));
+    var fs=Math.round(12*Math.min(1.25,u)*(1+z*.4));if(sm.matches&&fs<12)fs=12;
     // station rings
     OUT.forEach(function(pr,pi){var isSel=openId&&sel===pr,dim=openId?(isSel?1:.3):1,col=pr.live?'79,209,161':'229,181,74',dep=(pr.sz+1)/2,ss=pr.s*u,hot=pr.hot;al=fade*dim*(.4+.6*dep)*(1-.85*(pr.occ||0))*pr.ig;
       ctx.globalAlpha=1;ctx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';ctx.lineWidth=2;ctx.setLineDash(pr.live?[]:[4,4]);ctx.beginPath();ctx.arc(pr.sx,pr.sy,(14+hot*4)*ss,0,6.283);ctx.stroke();ctx.setLineDash([]);
@@ -1106,6 +1162,15 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
     if(tap&&d.moved<8){var best=nearest(e.clientX,e.clientY);if(best)openProduct(best,false)}}
   stage.addEventListener('pointerup',function(e){endDrag(e,true)});
   stage.addEventListener('pointercancel',function(e){endDrag(e,false)});
+})();
+
+(function(){
+  // Phones: show the Book a demo bar once the first screen's button has scrolled off the top, and drop it from the contact section down.
+  var bar=document.getElementById('bar'),first=document.querySelector('.cta .pri'),end=document.getElementById('contact');
+  if(!bar||!first||!end)return;
+  function upd(){var on=first.getBoundingClientRect().bottom<=0&&end.getBoundingClientRect().top>=window.innerHeight;
+    bar.classList.toggle('on',on);document.documentElement.classList.toggle('has-bar',on)}
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
 
 (function(){

@@ -104,24 +104,30 @@ h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px rgba(138,162,25
 .note{margin:12px 0 0;font-size:.62rem;letter-spacing:.06em;text-align:center}
 
 @media(max-width:899px){
-  /* phones: the first screen is exactly one screen tall; the deck takes whatever height is left above the plates */
-  .stage{height:100vh;height:100svh;min-height:540px}
-  .field{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:6px}
+  /* phones: the first screen is at least one screen tall; the deck takes the height left over and never shrinks
+     under 190px, so on a short phone the plates move down instead of the deck running into the words */
+  .field{grid-template-columns:1fr;grid-template-rows:auto minmax(190px,1fr);gap:6px}
+  nav{padding-block:8px}
+  .mark,nav a.l{min-height:44px;display:inline-flex;align-items:center}
   .herotext{max-width:none}
   h1{font-size:clamp(2.1rem,9.6vw,3rem);max-width:12ch}
   .lede{font-size:.92rem;margin-top:12px;max-width:34rem}
-  .cta{display:none}
+  .cta{margin-top:14px}
+  .cta .btn{display:none}
+  .cta .btn.pri{display:block;flex:1;max-width:34rem;min-height:48px;text-align:center}
   .eyebrow{margin-bottom:12px}
-  .slot{aspect-ratio:auto;height:100%;min-height:130px;max-height:340px;width:100%;align-self:center}
+  .slot{aspect-ratio:auto;height:auto;min-height:190px;max-height:340px;width:100%;align-self:stretch}
   .eb-x{display:none}
   .plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .plate{padding:11px 12px 10px;gap:4px}
   .plate .pn{font-size:1.5rem}
   .plate p{display:none}
   .plate .cat{display:none}
+  .plate .n,.plate .st,.hint,.note{font-size:.69rem}
   .note{text-align:left;margin-top:8px}
+  .sdock button{min-height:44px}
 }
-@media(max-height:760px) and (max-width:899px){.lede{display:none}}
+@media(max-height:760px) and (max-width:899px){h1{max-width:none;font-size:clamp(2.1rem,9.6vw,2.6rem)}.eyebrow{margin-bottom:8px}}
 @media(max-width:899px){.hint .long{display:none}}
 
 /* dossier */

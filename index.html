@@ -236,6 +236,265 @@ footer p+p{margin-top:5px}
  .intro{margin-block:7px 9px}
  h1{font-size:min(4.5vw,9vh)}
 }
+.products .columns{grid-template-columns:32% minmax(0,1fr);gap:6%;align-items:start;padding-block:72px}
+.productIntro a{display:inline-flex;gap:10px;min-height:48px;align-items:center;font-weight:650;margin-top:18px;text-decoration:underline;text-underline-offset:5px}
+.productIntro a svg{color:var(--b)}
+@media(min-width:761px) and (min-height:500px){.productIntro{position:sticky;top:48px}}
+.products details p{max-width:44em;padding-bottom:20px;letter-spacing:-.015em}
+.jobs{list-style:none;margin:0;padding:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+.jobs li{border-top:1px solid rgb(4 3 38/.16);padding-top:15px;font-size:1rem;line-height:1.48;letter-spacing:-.012em}
+.jobs h3{font-size:1.12rem;letter-spacing:-.034em;line-height:1.24;margin-bottom:6px}
+@media(max-width:980px){.jobs{grid-template-columns:1fr;gap:14px}.jobs li{padding-top:12px}}
+@media(max-width:760px){.products .columns{padding-block:42px}.productIntro h2{margin-bottom:0}.productIntro a{margin:8px 0 20px}.jobs h3{margin-bottom:4px}}
+
+:root{--pale:#eef2ff;--soft:#f5f7ff;--edge:#cbd3ef;--ink:#344062}
+.paper{width:min(94%,555px);container-type:inline-size;--g:22px;--depth:536px;letter-spacing:-.016em}
+.paperTop{background:var(--n);color:white;min-height:58px;padding:5px 9px 5px var(--g);border:none;gap:12px}
+.paperTop strong{font-weight:700;font-size:1.28rem;margin:0;letter-spacing:-.045em}
+.paperTop .sample{font-size:.84rem;text-align:left;margin:0 auto 0 0;color:var(--c);line-height:1.14}
+#steps{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding-inline:11px;font-weight:630;font-size:.9rem;border-radius:10px;color:white;background:#ffffff14}
+#steps svg{width:15px;transition:transform .24s}
+#steps[aria-expanded=true] svg{transform:rotate(180deg)}
+.paperTop .x{background:#ffffff12;color:white}
+.rail{height:4px;position:relative;background:#cdd7ff}
+.rail:after{content:"";position:absolute;inset:0;background:var(--b);transform:scaleX(var(--progress));transform-origin:left;transition:transform .34s var(--ease)}
+.rail:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(100% / 7 - 3px),white calc(100% / 7 - 3px) calc(100% / 7));z-index:1}
+.paperBody{position:relative;display:block;padding:0;overflow:hidden}
+#screen,.depart{display:flex;flex-direction:column;padding:21px var(--g) 22px;min-height:var(--depth);line-height:1.35;min-width:0}
+.depart{opacity:0;position:absolute;inset:0;pointer-events:none;z-index:-1}
+.paper h2{font-weight:735;font-size:clamp(1.42rem,5.6cqw,1.91rem);letter-spacing:-.052em;line-height:1.12;outline:none;text-wrap:balance}
+.guide{margin:6px 0 17px;color:var(--ink);line-height:1.4}
+.paper button{letter-spacing:-.018em}
+.paper button:disabled{opacity:.48;cursor:default}
+.paper button:focus-visible,.paper textarea:focus-visible,.paper input:focus-visible,#booking button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.paperTop button:focus-visible{outline-color:var(--c)}
+.paper .lead,.paper .rank{padding:10px 13px;gap:3px 9px}
+.paper .rank{padding:8px 12px;font-size:.96rem}
+.paper .lead .reply,.paper .rank .reply{line-height:1.32}
+.compare{margin:2px 0 7px}
+.ranks,.leads{gap:6px}
+.actions{display:flex;gap:11px;margin-top:auto;padding-top:16px}
+.actions>*{min-height:50px;display:flex;justify-content:center;align-items:center;border-radius:10px;font-weight:660;padding:8px 17px;line-height:1.18;gap:10px}
+.primary{flex:1;color:var(--c);background:var(--n);font-weight:680;transition:background .16s,transform .18s;letter-spacing:-.023em}
+.primary svg{width:1.14em;stroke-width:2.1}
+.outline,.prev{background:#fff;box-shadow:inset 0 0 0 1px #a7b3de;color:var(--n)}
+.prev{padding:0;min-width:50px}
+.prev svg{width:21px;height:21px}
+.cover{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;color:white;gap:2px;padding:14px 17px 7px;background:radial-gradient(ellipse 76% 65% at 50% 100%,#5271fa95,transparent),linear-gradient(120deg,#040326,#162363 110%);border-radius:13px}
+.coverLine{display:flex;align-items:start;justify-content:space-between;gap:6px}
+.coverLine b{display:block;letter-spacing:-.03em;font-size:1.06rem}
+.coverLine small{color:#d2e0ff;font-size:.876rem;display:block;margin-top:2px}
+.coverLine>span{white-space:nowrap;font-size:.865rem;color:var(--c);font-weight:670}
+.auto{display:block;width:81%;height:122px;align-self:center;overflow:visible;position:relative}
+.cover .road{position:absolute;left:-10%;right:-10%;bottom:16%;height:18%;background:linear-gradient(180deg,#72e5ff73,transparent 6%,#5271fa3d 12%,transparent);z-index:-1}
+.cover:before{content:"";position:absolute;bottom:16%;height:75%;width:110%;left:-5%;z-index:-1;background:repeating-linear-gradient(155deg,#72e5ff30 0 1px,transparent 1px 15px);mask-image:linear-gradient(0deg,black,transparent 84%)}
+.bubble{padding:13px 16px;border-radius:13px 13px 13px 3px;background:var(--pale);font-size:1.04rem;letter-spacing:-.018em;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.cover+.bubble{margin-top:12px}
+.formTitle{font-weight:670;margin:16px 0 9px;font-size:.96rem}
+.choiceList{display:grid;gap:7px}
+.choice{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:10px 13px;line-height:1.24;font-weight:590;min-height:47px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--edge)}
+.choice[aria-pressed=true],.slot[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--b);background:var(--pale)}
+.radio{border:1px solid #8693bd;background:white;color:white;width:21px;height:21px;border-radius:100%;display:grid;place-content:center;flex:none}
+.radio svg{width:14px;height:14px;stroke-width:3;opacity:0}
+[aria-pressed=true] .radio{background:var(--n);border-color:var(--n)}
+[aria-pressed=true] .radio svg{opacity:1;color:var(--c)}
+.editor{display:grid;flex:auto;grid-template-rows:auto 1fr auto;margin-top:16px;padding:0 14px 10px;border-radius:12px;border:1px solid #a7b3de}
+.editor:focus-within{border-color:var(--b);box-shadow:0 0 0 2px #5271fa23}
+.editTop,.dayTop,.watch,.editTop label,.log{display:flex;gap:9px;align-items:center;font-weight:680}
+.editTop{justify-content:space-between}
+.editTop svg,.dayTop svg{color:var(--b);stroke-width:2.2}
+.simple{font-size:.91rem;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:3px}
+:is(#message,#prev-message){width:100%;padding:8px 2px;resize:none;border:0;border-top:1px solid var(--edge);background:white;color:var(--n);font:inherit;letter-spacing:inherit;line-height:1.45;min-height:120px;font-size:1.047rem}
+:is(#message,#prev-message):focus{outline:none}
+:is(#count,#prev-count){justify-self:end;color:var(--ink);font-variant-numeric:tabular-nums}
+.thread{margin:auto 0;display:flex;flex-direction:column;gap:8px}
+.thread .bubble{max-width:91%;align-self:flex-start}
+.thread .out{background:var(--n);color:white;align-self:flex-end;border-radius:14px 14px 3px 14px;margin-bottom:10px}
+.whoLine{font-weight:620;font-size:.93rem;color:var(--ink)}
+.whoLine:first-child{text-align:right}
+.dayPanel{margin:auto 0;padding:22px 0}
+.dayTop{font-size:1.2rem;letter-spacing:-.03em;margin-bottom:14px}
+.dayTop small{margin-left:auto;color:var(--ink);letter-spacing:-.014em;font-size:.9rem;font-weight:550}
+.timeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:60px;font-weight:650;letter-spacing:-.03em;border-radius:10px;box-shadow:inset 0 0 0 1px var(--edge)}
+.notice{background:var(--soft);border-left:3px solid var(--b);display:flex;align-items:center;gap:16px;padding:16px}
+.notice b,.notice small{display:block}
+.notice small{font-size:.98rem;margin-top:4px}
+.notice svg{width:26px;height:26px}
+.notice.set{background:var(--n);color:white;border-color:var(--c)}
+.set svg,.set b{color:var(--c)}
+.cars .choice>span{display:flex;align-items:center;gap:10px;flex:1}
+.coat{width:23px;height:23px;border:1px solid #0403262e;border-radius:50%;background:linear-gradient(155deg,#dbefff,var(--b) 40%,#102681)}
+.col1{background:linear-gradient(155deg,white,#f1f8ff 45%,#a6b9d2)}
+.col2{background:linear-gradient(155deg,#909fc8,var(--n) 68%)}
+.miles{font-weight:490;color:var(--ink);font-size:.925rem;margin-left:auto}
+.clockFace{padding:20px 19px 8px;background:linear-gradient(155deg,#040326 62%,#172973);color:white;border-radius:13px}
+.watch{font-size:1.95rem;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.watch svg{width:25px;height:25px;color:var(--c)}
+.watch small{font-size:1rem;margin-left:auto;letter-spacing:-.012em;font-weight:580;color:var(--c)}
+:is(#slider,#prev-slider){appearance:none;display:block;margin:12px 0 0;width:100%;height:44px;background:transparent;cursor:pointer;touch-action:pan-y;accent-color:var(--c)}
+:is(#slider,#prev-slider)::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,var(--c) var(--level),#ffffff60 var(--level));border-radius:5px}
+:is(#slider,#prev-slider)::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-9.5px;border:3px solid white;background:var(--c);box-shadow:0 0 16px #72e5ff85}
+:is(#slider,#prev-slider)::-moz-range-thumb{width:19px;height:19px;border:3px solid white;background:var(--c);border-radius:50%}
+:is(#slider,#prev-slider)::-moz-range-track{height:5px;background:linear-gradient(to right,var(--c) var(--level),#ffffff60 var(--level))}
+.ticks{display:flex;justify-content:space-between;gap:3px;margin-top:-4px}
+.tickLabel{min-height:44px;min-width:44px;color:white;font-size:.92rem}
+.tickLabel[aria-pressed=true]{color:var(--c);font-weight:700}
+.taskBox{border:1px solid var(--edge);margin:16px 0 10px;border-radius:12px;padding:16px 16px 9px}
+.taskWhen{font-size:1.15rem;font-weight:720;letter-spacing:-.04em}
+.taskBox p{margin:6px 0 8px;min-height:2.7em}
+.log{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.log svg{background:var(--n);color:var(--c);border-radius:50%;padding:2px}
+.micro{font-size:.9rem;color:var(--ink)}
+.reconGrid{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:18px 0;isolation:isolate}
+.reconGrid:before{content:"";position:absolute;top:17px;height:2px;background:var(--edge);left:12%;right:12%;z-index:-1}
+.milestone{font-size:.93rem;font-weight:560;min-height:62px;display:flex;align-items:center;flex-direction:column;gap:6px}
+.milestone i{display:grid;place-items:center;width:35px;height:35px;border:1px solid #a7b3de;border-radius:100%;font-style:normal;background:#fff}
+.milestone[aria-pressed=true]{font-weight:720}
+.milestone[aria-pressed=true] i{background:var(--n);color:var(--c);box-shadow:0 0 0 3px #5271fa36;border-color:var(--b)}
+.milestone[data-past=true] i{border-color:var(--c);background:var(--c)}
+.recap,.jumpList{display:grid;margin-block:auto}
+.jump,.recap>div{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--edge);gap:13px;font-size:1.05rem;letter-spacing:-.022em}
+.jump{font-weight:635;padding-inline:8px}
+.jump i{font-style:normal;color:var(--ink);font-size:.9rem;font-variant-numeric:tabular-nums}
+.jump svg,.recap span{margin-left:auto}
+.jump[aria-current=step]{background:var(--pale)}
+.recap>div{min-height:62px;justify-content:space-between}
+.recap span{color:var(--ink);font-size:.95rem;text-align:right}
+#booking{border:none;background:white;color:var(--n);border-radius:18px;padding:26px;max-width:min(380px,90%);text-align:left}
+#booking h2{letter-spacing:-.05em}
+#booking p{margin:14px 0 22px}
+#booking button{width:100%;min-height:48px;border-radius:10px}
+#booking::backdrop{background:#040326b8}
+@media(hover:hover) and (pointer:fine){
+ .choice:hover,.slot:hover,.outline:hover,.prev:hover,.jump:hover,.milestone:hover i{box-shadow:inset 0 0 0 2px var(--b)}
+ .primary:hover{background:#142459;color:white}
+ #steps:hover,.paperTop .x:hover{background:#ffffff26}
+}
+@media(max-width:760px){.paper{width:min(100%,465px)}}
+@media(max-width:1150px){.paper{--depth:525px;--g:16px}}
+@container (max-width:460px){
+ #screen,.depart{padding-block:16px}
+ .paperTop{gap:8px;min-height:52px;padding:4px 6px 4px 14px}
+ .paperTop strong{font-size:1.12rem}
+ .paperTop .sample{font-size:.76rem;max-width:100px}
+ #steps{padding-inline:8px;gap:4px;font-size:.84rem}
+ .paper .lead,.paper .rank{padding:8px 10px;gap:3px 7px;font-size:.93rem}
+ .paper .lead b,.paper .rank b{font-size:1rem}
+ .paper .lead .vehicle,.paper .heat{font-size:.86rem}
+ .paper .when{font-size:.78rem}
+ .paper .lead{grid-template-columns:minmax(0,1fr) auto 10px}
+ .paper .rank .pos{width:1em}
+ .guide{font-size:.94rem;margin:6px 0 13px}
+ .formTitle{margin:13px 0 8px}
+ .actions{gap:8px;padding-top:14px}
+ .actions>*{padding:8px 11px;min-height:48px;font-size:.96rem;gap:6px}
+ .actions .prev{min-width:46px}
+ .notice{padding:12px;gap:10px}
+ .cover{padding:12px 13px 6px}
+ .coverLine b,.bubble{font-size:1rem}
+ .coverLine small,.coverLine>span{font-size:.82rem}
+ .auto{height:99px;width:100%}
+ .choice{font-size:.945rem;padding:9px 11px}
+ .watch{font-size:1.6rem}
+ .watch small,.tickLabel,.milestone{font-size:.84rem}
+ .clockFace{padding:17px 14px 5px}
+ .taskBox{padding:13px 13px 7px}
+ .taskBox p,.notice small,.micro{font-size:.94rem}
+ .recap>div{font-size:.95rem}
+ .recap span{font-size:.86rem}
+}
+@container (max-width:370px){
+ #screen,.depart{padding:14px 12px}
+ .paperTop{gap:6px;padding-left:12px}
+ .paperTop .sample{max-width:69px}
+ .paper .rank{padding:7px 9px;font-size:.89rem}
+ .pick{font-size:.744rem;margin-left:5px}
+ .compare,.again,.guide{font-size:.88rem}
+ .lead .vehicle{line-height:1.26}
+ .paper .lead{padding-inline:9px;column-gap:5px}
+ .vehicle b{margin-right:4px}
+ .paper .lead .vehicle{font-size:.82rem}
+ .slot{font-size:.91rem;min-height:50px}
+ .miles{font-size:.85rem}
+ .milestone{font-size:.8rem}
+ .actions>*{font-size:.899rem;padding-inline:10px}
+ .jump{font-size:1rem}
+ .coverLine b{font-size:.96rem}
+ .coverLine>span{font-size:.785rem}
+}
+@container (max-width:315px){
+ .paperTop{gap:4px;padding-left:10px}
+ .paperTop strong{font-size:1rem}
+ .paperTop .sample{font-size:.72rem;max-width:53px}
+ #screen,.depart{padding:12px 9px}
+ .paper h2{font-size:1.26rem}
+ .paper .lead{grid-template-columns:minmax(0,1fr) auto}
+ .paper .lead svg,.again svg,.outLine svg{display:none}
+ .paper .lead .vehicle,.paper .when,.paper .heat{font-size:.79rem}
+ .paper .lead,.paper .rank{font-size:.861rem;padding:6px 8px;gap:2px 4px}
+ .actions{gap:6px;padding-top:11px}
+ .actions>*{font-size:.86rem;padding-inline:7px}
+ .actions .outline+.primary svg{display:none}
+ .timeGrid{gap:4px}
+ .slot{font-size:.83rem}
+ .watch{font-size:1.35rem}.watch small{font-size:.8rem}
+ .auto{height:85px}
+ .bubble,.choice,.notice small,.taskBox p{font-size:.9rem}
+ .tickLabel,.milestone{font-size:.76rem}
+}
+@media(max-height:720px){.paper{--depth:464px}}
+@media(max-height:620px){.paper{--depth:426px}}
+@media(max-width:365px){.paper{--g:10px}}
+@media(prefers-reduced-motion:reduce){.rail:after{transition:none}}
+.stage.still *{transition:none!important}
+
+
+/* Hold the card and the advance button in place across steps. */
+.paper{--depth:594px}
+@container(max-width:460px){#screen,.depart{min-height:564px}}
+@container(min-width:461px) and (max-width:525px){
+ .auto{height:108px}
+ .cover+.bubble{padding-block:10px}
+}
+@media(max-height:705px){
+ @container(max-width:460px){
+  #screen,.depart{min-height:548px}
+  .guide{margin:4px 0 10px}
+  .cover+.bubble{padding:9px 12px;margin-top:9px}
+  .auto{height:88px}
+  .formTitle{margin:10px 0 6px}
+  .actions{padding-top:11px}
+ }
+}
+@container(max-width:315px){
+ #screen,.depart{min-height:486px;padding:9px}
+ .compare{margin:0}
+ .paper .rank{padding-block:4px}
+ .ranks{gap:4px}
+ .guide{margin:4px 0 8px}
+ .cover{padding:8px 10px 4px}
+ .auto{height:70px}
+ .formTitle{margin:9px 0 6px}
+ .bubble{padding:9px 10px}
+ .notice{padding:8px}
+ .choiceList{gap:5px}
+ .choice{min-height:44px}
+ .taskBox{margin-top:9px;padding:9px 11px 5px}
+ .jump{min-height:45px}
+ .actions{padding-top:9px}
+ .recap>div{min-height:56px}
+ .clockFace{padding-top:12px}
+ .reconGrid{margin:10px 0}
+}
+
+.shortBook{display:none}
+@media(max-width:760px) and (max-height:735px){
+ .shortBook{display:block}
+ .shortBook button{display:flex;align-items:center;gap:7px;justify-content:center;width:100%;font-weight:670;background:var(--c);border-radius:8px}
+ .shortBook svg{width:18px}
+ .recap>div{min-height:50px}
+}
 </style>
 <noscript><style>.stage,.products a[href="#example"],nav a[href="#example"]{display:none}.heroGrid{display:block;min-height:0}</style></noscript></head>
 <body>
@@ -260,7 +519,7 @@ footer p+p{margin-top:5px}
 <div class="rim"><svg class="turbine" viewBox="-400 -400 800 800" fill="none" stroke="#72e5ff"><g id="track"></g></svg></div>
 <div class="rim two"><svg class="turbine" viewBox="-400 -400 800 800" fill="none" stroke="#72e5ff"><use href="#track"/></svg></div>
 </div>
-<button class="portal" aria-label="Try the Ruota demo" aria-expanded="false" aria-controls="example" type="button">
+<button class="portal" aria-label="Try the seven-step dealership demo" aria-expanded="false" aria-controls="example" type="button">
 <svg aria-hidden="true" viewBox="-150 -150 300 300" class="dial" fill="none" stroke="#72e5ff">
 <circle r="147" opacity=".34" stroke-width="1"/>
 <circle r="130" opacity=".88" stroke-width="2" stroke-dasharray="36 204 6 80 12 94 92 293" transform="rotate(40)"/>
@@ -268,31 +527,47 @@ footer p+p{margin-top:5px}
 <path d="M-4 -141L0 -134 4 -141Z" fill="white" stroke="none"/>
 </svg>
 <span class="core"><strong>Ruota</strong><small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 Q1 0 2 .6L11 6.2Q12 7 11 7.8L2 13.4Q1 14 1 13Z"/></svg>Try the demo</small></span></button>
-<section inert class="paper" id="example" aria-labelledby="question" tabindex="-1">
-<div class="paperTop"><strong>Ruota</strong> <span>Made-up shoppers and scores</span><button type="button" class="x" aria-label="Close demo and return to orbit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<div class="paperBody">
-<div id="choose" class="view">
-<h2 id="question" tabindex="-1" aria-describedby="instructions">Who do you call first?</h2>
-<p id="instructions" class="guide">Newest first. Pick one to see Ruota’s ranking.</p>
-<div class="leads" role="group" aria-labelledby="question"></div>
-</div>
-<div id="ranked" class="view" inert>
-<h2 id="answer" tabindex="-1" aria-describedby="summary">Ruota puts Tanya first.</h2>
-<div class="compare"><span id="summary"></span><button class="again" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Pick again</button></div>
-<ol class="ranks" aria-label="Ruota’s ranking"></ol>
-</div>
-</div></section>
+<section inert class="paper" id="example" aria-labelledby="heading" tabindex="-1">
+<div class="paperTop"><strong id="appname">Ruota</strong><span class="sample">Fictional demo</span>
+<button id="steps" type="button" aria-controls="screen" aria-expanded="false">1 of 7</button>
+<button type="button" class="x" aria-label="Close demo and return to galaxy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="rail" aria-hidden="true"></div><div class="paperBody"><div id="screen"></div></div>
+</section>
 <button class="motion" aria-label="Pause orbit" title="Pause orbit" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
 </div>
 <div class="index wrap"><a href="#products"><svg class="icon" aria-hidden="true"><use href="#down"/></svg> Explore the products</a><span>Live today &nbsp; / &nbsp; Ruota and Rifinito</span></div>
 </div>
-<section class="products" id="products"><div class="wrap columns"><h2>What’s live today?</h2>
+<section class="products" id="products"><div class="wrap columns">
+<div class="productIntro"><h2>What’s live today?</h2>
+<a href="#example">Try the seven-step demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <div class="list">
-<details id="ruota" open><summary>Ruota <span>Live</span></summary><p>The sales platform for independent dealers.<a href="#example">Try the five-lead demo</a></p></details>
-<details id="rifinito" open><summary>Rifinito <span>Live</span></summary><p>Car check-in and reconditioning. Know where every car is, what it needs and who has it, from the day it arrives to the day it is ready to sell.</p></details>
-<details id="stima"><summary>Stima <span>In development</span></summary><p>Appraisal and valuation.</p></details>
-<details id="valvola"><summary>Valvola <span>In development</span></summary><p>Service management.</p></details>
+<details id="ruota" open>
+<summary>Ruota <span>Live</span></summary>
+<p>The sales platform for independent dealers.</p>
+<ul class="jobs">
+<li><h3>See every lead in one place</h3>Lead emails from your providers land in Ruota. Add walk-ins and phone calls or import your existing list.</li>
+<li><h3>Know who to call first</h3>Ruota ranks leads, explains each score and shows the next step. Your team gets an alert when a new lead comes in.</li>
+<li><h3>Call, text and email</h3>Reach shoppers from the lead. See their texts, email replies and callbacks on the same record.</li>
+<li><h3>Review an AI draft</h3>Ruota drafts a reply to help set up a visit or test drive. Your salesperson can edit it and decides when to send it.</li>
+<li><h3>Track visits and follow-ups</h3>Set an appointment, change the time or log a visit. See who needs a follow-up and what to do next.</li>
+<li><h3>Match cars to buyers</h3>Import inventory daily from your existing system. When a car arrives, check the wanted list to see who’s looking for it.</li>
+<li><h3>Manage Marketplace listings</h3>Prepare Facebook Marketplace listings and keep track of which cars you’ve posted.</li>
+<li><h3>Check contact preferences</h3>Record texting consent and see when a shopper has opted out of calls, texts or email.</li>
+</ul>
+</details>
+<details id="rifinito" open>
+<summary>Rifinito <span>Live</span></summary>
+<p>Car check-in and reconditioning. See where each car is, who has it and what’s left before it’s ready to sell.</p>
+<ul class="jobs">
+<li><h3>Check in a car</h3>Scan the VIN and record mileage, color and keys when the car arrives.</li>
+<li><h3>Document damage</h3>Mark damage on the car diagram and take photos during check-in.</li>
+<li><h3>Send out the work</h3>Email job requests to the department or outside vendor handling the work.</li>
+<li><h3>Follow each car on the board</h3>Track bodywork, detailing and photography through to the sales lot.</li>
+</ul>
+</details>
+<details id="stima"><summary>Stima <span>In development</span></summary><p>Appraisal and valuation for trade-ins and purchases.</p></details>
+<details id="valvola"><summary>Valvola <span>In development</span></summary><p>Service management for repair orders, technician inspections and customer approvals.</p></details>
 </div></div></section>
 <section class="closing wrap" id="contact"><div><h2>See Ruota and Rifinito.</h2>
 <div class="mail"><a id="addr" href="mailto:hello@sterzo.app">hello@sterzo.app</a><button type="button" id="copy" aria-live="polite" hidden>Copy address</button></div></div><a id="demo" class="book" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1" target="_blank" rel="noopener">Book a demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
@@ -368,47 +643,257 @@ reduced.addEventListener('change',sync);document.addEventListener('visibilitycha
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{inside=e.isIntersecting;sync()}).observe(stage);
 // Fictional example from the five-shopper concept. Fixed scores, no requests.
 const shoppers=[
- ['Marcus','2022 Porsche 911','4 min ago','Just looking for now. Any more pictures?','Cold 20','Only looking for now. He asked for photos.'],
- ['Tanya','2021 BMW M340i','38 min ago','Can I stop by this afternoon? I would like to finance.','Hot 90','She wants to visit today and asked about financing.'],
+ ['Marcus','2022 Porsche 911','4 min ago','Just looking for now. Any more pictures?','Cold 20','Looking for now. Asked for photos.'],
+ ['Tanya','2021 BMW M340i','38 min ago','Can I stop by this afternoon? I would like to finance.','Hot 90','Wants to visit today and asked about financing.'],
  ['Luis','2020 Mercedes-Benz GLE','2 hr ago','Could I test drive it sometime next week?','Warm 55','He wants a test drive next week.'],
- ['Erin','2018 Toyota 4Runner','3 hr ago','Does it come with two keys?','Warm 45','She asked about the car but gave no timing.'],
- ['Chris','2021 Ford F-150','Yesterday','I have a trade and want to buy this week.','Hot 80','He has a trade and wants to buy this week.']
+ ['Erin','2018 Toyota 4Runner','3 hr ago','Does it come with two keys?','Warm 45','Asked about the keys. No timing yet.'],
+ ['Chris','2021 Ford F-150','Yesterday','I have a trade and want to buy this week.','Hot 80','Has a trade and wants to buy this week.']
 ];
-const order=[1,4,2,3,0], candidates=$('.leads'),board=$('.ranks'),choose=$('#choose'),ranked=$('#ranked');
-for(const [i,[name,vehicle,time,message]] of shoppers.entries()){
- const item=document.createElement('button');
- item.type='button';item.className='lead';item.dataset.id=i;
- item.innerHTML='<span class="vehicle"><b>'+name+'</b> '+vehicle+'</span><span class="when">'+time+'</span><span class="reply">'+message+'</span><svg aria-hidden="true" class="icon" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg>';
- item.onclick=e=>showPick(i,e.detail===0);
- candidates.append(item);
+// Original side profiles, drawn for this demo. No external vehicle assets.
+const profiles={
+ sedan:['M19 102L28 80Q38 72 105 65Q153 30 184 29L240 29Q262 30 304 58L359 67Q372 70 375 81L379 103L367 112L327 119H58L22 109Z','M118 65Q154 35 186 34L236 34Q259 36 293 58L279 62Z','M207 33L204 64M249 36L270 62','M121 66Q117 81 123 110M205 64L201 110M277 63L257 100'],
+ coupe:['M18 104L27 86Q41 73 103 67Q159 29 200 31Q242 31 300 56Q319 64 360 64L373 76L379 104L365 113L310 119H57L21 110Z','M119 66Q161 35 197 36Q226 35 273 57L264 60Z','M217 36L229 64','M127 67Q124 93 135 110M233 63L222 105'],
+ suv:['M20 102L23 69Q24 62 40 60L102 54L145 22Q153 17 169 17L318 17L343 15L360 42L370 55L378 96L373 109L347 116H55L22 109Z','M114 54L151 25Q158 22 178 22L325 22L346 48L302 53Z','M204 19L201 56M275 19L277 55M325 22L339 49','M116 57Q113 80 121 108M202 56L201 108M277 55L263 101'],
+ truck:['M18 106L21 64L36 57L110 53L145 22Q154 16 165 16H237L244 21L248 57H372L375 91L380 95V106L349 113H62L22 111Z','M120 53L150 27Q156 22 168 22H233L237 54Z','M190 21L190 56','M119 56V107M190 56V107M241 54V105M249 60V106']
+};
+const coats=[['Cobalt','#8bc8ff','#5271fa','#172a88','#070c3b'],['Pearl','#ffffff','#e0f2ff','#95accc','#273957'],['Midnight','#93a5ce','#304473','#101539','#040326']];
+function wheel(x,large){
+ const spokes=Array.from({length:10},(_,j)=>`<path transform="rotate(${36*j})" d="M-2-3L-4-18L1-19L2-14L1-4Z" fill="url(#rimG)" stroke="#bedeff" stroke-width=".38"/>`).join('');
+ return `<g transform="translate(${x} 107) scale(${large?1.07:1})"><circle r="28.5" fill="#03051b" stroke="#1b2850" stroke-width="2"/><circle r="24" stroke="#374059" fill="#080b1f"/><circle r="20" stroke="url(#rimG)" stroke-width="2.5" fill="#152043"/><circle r="13" fill="#4e5b7e" stroke="#0b0e28" stroke-width="3"/><path fill="#5271fa" d="M11 -10Q19 0 11 10L7 5V-5Z"/>${spokes}<circle r="5.4" fill="#080d29" stroke="#c9dfff" stroke-width="1.3"/><circle r="1.8" fill="#849dc9"/></g>`;
 }
-for(const [pos,id] of order.entries()){
- const [name,,,,rating,reason]=shoppers[id],row=document.createElement('li');
- row.className='rank';row.dataset.id=id;
- row.innerHTML='<span aria-hidden="true" class="pos">'+(pos+1)+'</span><b>'+name+'<span class="pick"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> Your pick</span></b><span class="heat">'+rating+'</span><span class="reply">'+reason+'</span>';
- board.append(row);
+function car(shape,color){
+ const [body,glass,pillars,doors]=profiles[shape],tall=shape==='truck'||shape==='suv', [,hi,mid,lo,ink]=coats[color];
+ return `<svg class="auto" viewBox="0 0 400 150" aria-hidden="true" focusable="false">
+ <defs>
+ <linearGradient id="paintG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${hi}"/><stop offset=".09" stop-color="${mid}"/><stop offset=".34" stop-color="${lo}"/><stop offset=".45" stop-color="${hi}"/><stop offset=".55" stop-color="${mid}"/><stop offset=".73" stop-color="${lo}"/><stop offset=".89" stop-color="${mid}"/><stop offset=".92" stop-color="${ink}"/><stop offset="1" stop-color="#050925"/></linearGradient>
+ <linearGradient id="paneG" x2=".3" y2="1"><stop stop-color="#77b6fb"/><stop offset=".25" stop-color="#334a7c"/><stop offset=".7" stop-color="#071632"/><stop offset="1" stop-color="#04041d"/></linearGradient>
+ <linearGradient id="rimG" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#526a8f"/><stop offset="1" stop-color="#b6cbe1"/></linearGradient>
+ <radialGradient id="floorG"><stop stop-color="#040326" stop-opacity=".95"/><stop offset="1" stop-color="#040326" stop-opacity="0"/></radialGradient>
+ <clipPath id="bodyClip"><path d="${body}"/></clipPath><clipPath id="glassClip"><path d="${glass}"/></clipPath>
+ </defs>
+ <ellipse fill="url(#floorG)" cx="200" cy="133" rx="199" ry="12"/>
+ <path d="${body}" fill="url(#paintG)" stroke="${hi}" stroke-width=".95"/>
+ <g clip-path="url(#bodyClip)">
+ <path d="M10 91Q35 66 97 68L356 60L381 68Q331 62 244 68L117 73Q61 66 10 91" fill="white" opacity=".47"/>
+ <path d="M28 99L98 78L312 70L357 78L275 77Q188 90 132 91Z" fill="${ink}" opacity=".28"/>
+ <path d="M110 104Q239 99 276 84L268 99L258 104Z" fill="${hi}" opacity=".46"/>
+ <path d="M107 110L272 107L266 111L110 114Z" fill="${ink}"/>
+ <path d="${doors}" fill="none" stroke="${ink}" stroke-width=".9" opacity=".7"/>
+ <path d="M11 95L42 91L37 105H14M350 96L390 91V105L353 106Z" fill="#0a1231"/>
+ <path d="M26 83L57 78L48 86L26 88Z" fill="#061134" stroke="${lo}"/><path d="M25 84L53 80L46 85L26 86Z" fill="white" stroke="#72e5ff" stroke-width="1.2"/>
+ <path d="M338 67L382 70V81L355 77Z" fill="#0c1438"/><path d="M346 70L376 72" stroke="#72e5ff" stroke-width="2"/>
+ <path d="M${shape==='coupe'?'207 72h13':'166 72h11 M221 70h11'}" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M44 120V104a35 35 0 0 1 70 0V122M275 120V104a35 35 0 0 1 70 0V120" fill="#02031d" stroke="${lo}" stroke-width="2"/>
+ <path d="M44 103Q50 64 84 69M276 103Q282 64 317 69" stroke="${hi}" fill="none" opacity=".7"/>
+ </g>
+ <path d="${glass}" fill="url(#paneG)" stroke="#c4e8ff" stroke-width="1.25"/>
+ <g clip-path="url(#glassClip)"><path d="M188 16L148 70H162L203 16M276 11L240 66H278L319 11" fill="#b1d1ff" opacity=".14"/>
+ <path d="${pillars}" fill="none" stroke="#060d25" stroke-width="6"/></g>
+ <path transform="translate(129 ${tall?54:65})" d="M-5 1L-12-4Q-12-10 2-8L5-3L1 1Z" fill="${mid}" stroke="${ink}" stroke-width="1.4"/>
+ ${wheel(79,tall)}${wheel(310,tall)}
+ </svg>`
 }
-let ranking=false;
-function showPick(id,keyboard=false,reset=false){
- ranking=id!==null;
- const pos=order.indexOf(id);
- $('#summary').textContent=ranking?(pos===0?'You both picked Tanya.':'You picked '+shoppers[id][0]+' (#'+(pos+1)+').'):'';
- [...board.children].forEach((item,i)=>item.classList.toggle('picked',i===pos));
- const current=ranking?ranked:choose,prev=ranking?choose:ranked;
- prev.inert=true;current.inert=false;
- paper.setAttribute('aria-labelledby',ranking?'answer':'question');
- if(reset)return;
- const title=current.querySelector('h2');
- title.focus({preventScroll:true});
- const quiet=keyboard||reduced.matches||paused;
- if(!quiet&&current.animate){
-  current.animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
-  current.querySelectorAll('.rank,.lead').forEach((row,i)=>row.animate([{transform:'translateY(7px)',opacity:.65},{transform:'none',opacity:1}],{duration:220,delay:24*i,easing:'cubic-bezier(.18,.7,.18,1)',fill:'backwards'}));
+
+const order=[1,4,2,3,0];
+const pathNames=['Choose a shopper','Work the lead','Edit a text','Set a visit','Match a car','Follow up','Manage recon'];
+const clients=[
+ ['coupe','911','Offer more photos','I can send more photos of the 911. Which angles would help?', 'Walk around the car','I can show you the 911 in person. Would a quick walk-around help?', 'Tomorrow','Can I see it tomorrow after 2?'],
+ ['sedan','M340i','Invite her for a test drive','The M340i is here. Want to take it for a drive this afternoon? We can go over financing too.', 'Talk about financing first','We can go over financing on the M340i when you stop by. What time works this afternoon?', 'Today','I can be there after 2 today. What time works?'],
+ ['suv','GLE','Offer a test drive','I can get the GLE ready for a test drive next week. Would Tuesday work?', 'Ask about timing','Which afternoon next week works for you to drive the GLE?', 'Next Tuesday','Next Tuesday after 2 works for me.'],
+ ['suv','4Runner','Check the keys','I’ll check both keys on the 4Runner before you come by. Would tomorrow afternoon work?', 'Invite her to see it','Let’s check the keys together and take the 4Runner for a drive. Are you free tomorrow?', 'Tomorrow','Thanks. Can I stop by tomorrow after 2?'],
+ ['truck','F-150','Ask about the trade','What are you trading in? Bring it by this afternoon and we can look at it while you drive the F-150.', 'Offer a test drive','Want to try the F-150 this afternoon? We can look at your trade while you’re here.', 'Today','I can bring my trade today after 2.']
+];
+const miles=[['18,410','22,160','31,240'],['32,810','25,470','41,920'],['46,570','38,920','51,850'],['64,820','72,490','58,200'],['41,220','32,060','26,340']];
+const paths={
+ right:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',tick:'M4 12l5 5 11-11',drop:'M6 9l6 6 6-6',chev:'M9 5l7 7-7 7',
+ redo:'M3 4v6h6M3 10a9 9 0 1 1 2 8',send:'M3 3l18 9-18 9 3-9-3-9Zm3 9h15',calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-7 8 2 2 4-4',
+ clock:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4v5l4 2',spark:'M10 4Q10 13 2 13 10 13 10 22 10 13 18 13 10 13 10 4ZM19 2v6m-3-3h6',map:'M5 6h14M5 12h14M5 18h14'
+};
+const icon=k=>`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+const escapeText=t=>String(t).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const title=t=>`<h2 id="heading" tabindex="-1">${t}</h2>`;
+const hint=t=>`<p class="guide">${t}</p>`;
+const cmd=(k,t,c='primary',extra='')=>`<button type="button" class="${c}" data-action="${k}" ${extra}>${t}</button>`;
+const agree=()=>icon('tick');
+const action=(k,label,arrow='right')=>cmd(k,label+(arrow?icon(arrow):''));
+const back=()=>cmd('back',icon('left'),'prev','aria-label="Go back"');
+const controls=(next,prepend=back())=>`<div class="actions">${prepend}${next}</div>`;
+const bubble=(txt,kind='')=>`<div class="bubble ${kind}">${escapeText(txt)}</div>`;
+const screenEl=$('#screen'),stepsButton=$('#steps'),bar=$('.rail');
+let S,step,menu,finalPage;
+function initCustomer(id=1){
+ return {id,plan:0,draft:null,sent:null,time:0,booked:false,car:0,matched:false,clock:0,logged:{},stage:0};
+}
+function resetTour(){S=initCustomer();S.pick=null;step=1;menu=false;finalPage=false;paintStep(0,true)}
+const nameOf=()=>shoppers[S.id][0], info=()=>clients[S.id], day=()=>info()[6];
+const at=()=>['2:30 PM','3:30 PM','4:30 PM'][S.time];
+const draft=()=>S.draft??('Hi '+nameOf()+'! '+info()[3+2*S.plan]);
+const chosen=()=>coats[S.car][0]+' '+info()[1];
+const slot=()=>day()+' · '+at();
+function cover(shape,color,model,line,mark=''){
+ return `<div class="cover"><div class="coverLine"><div><b>${model}</b><small>${line}</small></div>${mark?'<span>'+mark+'</span>':''}</div>${car(shape,color)}<div class="road"></div></div>`;
+}
+function choice(key,value,label,active,sub=''){
+ return cmd(key+'-'+value,`<span>${label}${sub?'<small>'+sub+'</small>':''}</span><i class="radio">${active?agree():''}</i>`,'choice','aria-pressed="'+active+'"');
+}
+function choices(){
+ if(S.pick===null)return title('Who do you call first?')+hint('Pick a shopper to see Ruota’s ranking. All five shoppers and their scores are made up.')+
+ `<div class="leads">${shoppers.map(([n,v,t,m],i)=>cmd('pick-'+i,`<span class="vehicle"><b>${n}</b> ${v}</span><span class="when">${t}</span><span class="reply">${m}</span>${icon('chev')}`,'lead')).join('')}</div>`;
+ const pick=shoppers[S.pick][0],first=S.pick===1;
+ return title('Ruota puts Tanya first.')+`<div class="compare"><span>${first?'You picked Tanya too.':'You picked '+pick+' (#'+(order.indexOf(S.pick)+1)+').'} </span>${cmd('again',icon('redo')+'Pick again','again')}</div>
+ <ol class="ranks">${order.map((id,i)=>{
+ let [n,,,,score,why]=shoppers[id];
+ return `<li class="rank ${S.pick===id?'picked':''}"><span class="pos">${i+1}</span><b>${n}<span class="pick">${agree()} Your pick</span></b><span class="heat">${score}</span><span class="reply">${why}</span></li>`
+ }).join('')}</ol>`+controls(action('work-1',first?'Work Tanya’s lead':'Go with Tanya'),first?'':cmd('work-'+S.pick,'Go with '+pick,'outline'));
+}
+function work(){
+ const [n,v,t,msg,score,reason]=shoppers[S.id];
+ return title(n+'’s lead')+hint(reason)+cover(info()[0],0,v,'Inquiry · '+t,score)+bubble(msg)+
+ `<div class="formTitle">How would you reply?</div><div class="choiceList">${[0,1].map(i=>choice('plan',i,info()[2+i*2],i===S.plan)).join('')}</div>`+
+ controls(action('text','Review the draft'));
+}
+function texting(){
+ const n=nameOf();
+ if(S.sent!==null)return title(n+' replied.')+hint('Simulated conversation. No text was sent.')+
+ `<div class="thread"><div class="whoLine">You · Demo text</div>${bubble(S.sent,'out')}<div class="whoLine">${n} · Sample reply</div>${bubble(info()[7])}</div>`+
+ controls(action('schedule','Choose a time'),cmd('revise','Edit text','outline'));
+ return title('Text '+n)+hint('Edit the sample AI draft. Nothing leaves this demo.')+bubble(shoppers[S.id][3])+
+ `<div class="editor"><div class="editTop"><label for="message">${icon('spark')} AI draft</label>${cmd('restore','Reset','simple')}</div><textarea id="message" rows="4" maxlength="260" autocomplete="off" spellcheck="false" aria-describedby="count">${escapeText(draft())}</textarea><small id="count">${draft().length} / 260</small></div>`+
+ controls(cmd('send','Simulate send'+icon('send'),'primary',draft().trim()?'':'disabled'));
+}
+function schedule(){
+ const n=nameOf();
+ return title(S.booked?'Visit scheduled.':'Set a visit')+hint(n+' · '+shoppers[S.id][1])+bubble(info()[7])+
+ `<div class="dayPanel"><div class="dayTop">${icon('calendar')}${day()}<small>Test drive</small></div>
+ <div class="timeGrid">${['2:30 PM','3:30 PM','4:30 PM'].map((v,i)=>cmd('time-'+i,v,'slot','aria-pressed="'+(S.time===i)+'"')).join('')}</div></div>
+ <div class="notice ${S.booked?'set':''}">${icon(S.booked?'tick':'clock')}<div><b>${slot()}</b><small>${S.booked?'Saved in the demo only.':'Choose a time and confirm the visit.'}</small></div></div>`+
+ controls(S.booked?action('inventory','Find a car'):action('confirm','Set appointment','tick'));
+}
+function inventory(){
+ return title('Which car fits '+nameOf()+'?')+hint('Stage a car for the '+at()+' visit. All inventory is fictional.')+
+ cover(info()[0],S.car,shoppers[S.id][1],coats[S.car][0]+' · '+miles[S.id][S.car]+' mi','Stock '+(410+S.id*3+S.car))+
+ `<div class="formTitle">In stock · ${info()[1]}</div><div class="choiceList cars">${miles[S.id].map((m,i)=>choice('car',i,`<em class="coat col${i}"></em>${coats[i][0]}<span class="miles">${m} mi</span>`,i===S.car)).join('')}</div>`+
+ controls(action('match','Match to '+nameOf()));
+}
+function clockData(){
+ const hour=S.time+2;
+ return [[(hour-1)+':30 PM','Before the visit','Confirm the appointment and get the '+chosen()+' ready for '+nameOf()+'.'],
+ [at(),'Visit due','Has '+nameOf()+' arrived? Check the appointment and log the visit.'],
+ [(hour+1)+':30 PM','After the test drive','Call '+nameOf()+' to ask how the '+info()[1]+' drove and answer any questions.'],
+ ['9:00 AM','The next morning','Check in with '+nameOf()+' about the '+chosen()+' and agree on a next step.']][S.clock];
+}
+function taskText(){
+ const [,kind,detail]=clockData();
+ return `<div class="taskWhen">${kind}</div><p>${detail}</p>`;
+}
+const logActions=['Mark confirmed','Log visit','Log call','Mark follow-up done'];
+function clockControls(){
+ const [when]=clockData();
+ $('#hour').textContent=when;$('#clockDay').textContent=S.clock===3?'Next day':day();
+ $('#slider').style.setProperty('--level',100*S.clock/3+'%');$('#slider').setAttribute('aria-valuetext',$('#clockDay').textContent+', '+when);
+ $('#task').innerHTML=taskText();$('#log').setAttribute('aria-pressed',String(!!S.logged[S.clock]));
+ $('#log').innerHTML=S.logged[S.clock]?agree()+' Done · Undo':logActions[S.clock];
+ document.querySelectorAll('.tickLabel').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===S.clock)));
+}
+function follow(){
+ return title('What needs attention?')+hint(nameOf()+' · '+chosen()+' · '+at())+
+ `<div class="clockFace"><div class="watch">${icon('clock')}<span id="hour"></span><small id="clockDay"></small></div>
+ <input aria-label="Simulated time" type="range" min="0" max="3" step="1" value="${S.clock}" id="slider">
+ <div class="ticks">${['Before','Visit','After','Next day'].map((x,i)=>cmd('tick-'+i,x,'tickLabel')).join('')}</div></div>
+ <div class="taskBox"><div id="task" aria-live="polite"></div><button type="button" id="log" class="log" data-action="log"></button></div>
+ <p class="micro">Move the slider to explore sample follow-ups.</p>`+
+ controls(action('recon','Try Rifinito'));
+}
+const stages=['Check-in','Detail','Photos','On lot'],jobs=['Record the VIN and existing damage.','The detail team is prepping the interior and exterior.','Take the listing photos before moving the car to the lot.','Prep is complete. The car is ready to show.'];
+function recon(){
+ return title(S.stage===3?'Ready for the lot.':'Move a car through recon')+hint('A different car just came in. Follow its progress.')+
+ cover('coupe',1,'2022 Porsche 911','Pearl · Stock 582',stages[S.stage])+
+ `<div class="reconGrid">${stages.map((s,i)=>cmd('stage-'+i,`<i>${i<S.stage?agree():i+1}</i><span>${s}</span>`,'milestone','aria-label="Move car to '+s+'" aria-pressed="'+(i===S.stage)+'" data-past="'+(i<S.stage)+'"')).join('')}</div>
+ <div class="notice"><div><b>${['Intake','Detail team','Photography','Sales team'][S.stage]}</b><small>${jobs[S.stage]}</small></div></div>`+
+ controls(action(S.stage===3?'finish':'move',['Send to detail','Send to photos','Move to lot','Finish tour'][S.stage]));
+}
+function finish(){
+ const items=[[nameOf(),S.sent?'Simulated text':'Sample lead'],[slot(),S.booked?'Visit scheduled':'Example visit'],[chosen(),S.matched?'Matched for the visit':'Example vehicle'],['Follow-ups',Object.values(S.logged).filter(Boolean).length+' marked done'],['Rifinito · Stock 582','On lot']];
+ return title('Your demo recap')+hint('Nothing was sent or saved. Book a demo to try it with us.')+
+ `<div class="recap">${items.map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}</div>`+
+ '<div class="shortBook">'+cmd('booking','Book a demo '+icon('right'),'simple')+'</div>'+
+ controls(action('done','Back to galaxy'),cmd('restart','Start over','outline'));
+}
+function jump(){
+ return title('Explore the demo')+hint('Choose any step. Skipped steps use sample details.')+`<div class="jumpList">${pathNames.map((n,i)=>cmd('jump-'+(i+1),`<i>0${i+1}</i>${n}${icon('chev')}`,'jump','aria-current="'+(i+1===step?'step':'false')+'"')).join('')}</div>`+controls(cmd('return','Resume demo','primary'),cmd('restart','Start over','outline'));
+}
+
+function paintStep(dir=1,silent=false,focusKey=''){
+ const quiet=silent||reduced.matches||paused;
+ for(const a of screenEl.getAnimations())a.cancel();
+ document.querySelectorAll('.depart').forEach(el=>el.remove());
+ if(!quiet&&screenEl.childNodes.length&&dir!==0){
+   const old=screenEl.cloneNode(true);
+   old.removeAttribute('id');old.querySelectorAll('[id]').forEach(e=>{e.id='prev-'+e.id});
+   old.querySelectorAll('[fill],[stroke]').forEach(e=>{for(const attr of ['fill','stroke']){const v=e.getAttribute(attr);if(v?.startsWith('url(#'))e.setAttribute(attr,v.replace('#','#prev-'))}});
+   old.querySelectorAll('label[for]').forEach(e=>e.removeAttribute('for'));
+   old.querySelectorAll('[data-action]').forEach(e=>e.removeAttribute('data-action'));
+   old.classList.add('depart');old.inert=true;old.setAttribute('aria-hidden','true');old.style.height=screenEl.offsetHeight+'px';
+   $('.paperBody').append(old);
+   old.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-dir*19)+'px)'}],{duration:150,fill:'forwards',easing:'ease-out'}).onfinish=()=>old.remove();
  }
+ $('#appname').textContent=menu||finalPage?'Sterzo':step===7?'Rifinito':'Ruota';
+ stepsButton.innerHTML=(menu?'Close':'Step '+step+' / 7')+icon('drop');
+ stepsButton.setAttribute('aria-expanded',String(menu));
+ stepsButton.setAttribute('aria-label',menu?'Close step menu':'Step '+step+' of 7. Choose another step');
+ bar.style.setProperty('--progress',step/7*100+'%');
+ screenEl.innerHTML=(menu?jump:finalPage?finish:[null,choices,work,texting,schedule,inventory,follow,recon][step])();
+ if($('#slider')){$('#slider').oninput=e=>{S.clock=+e.target.value;clockControls()};clockControls()}
+ if($('#message'))$('#message').oninput=e=>{S.draft=e.target.value;$('#count').textContent=S.draft.length+' / 260';$('[data-action="send"]').disabled=!S.draft.trim()};
+ if(silent)return;
+ const element=focusKey?screenEl.querySelector('[data-action="'+focusKey+'"]'):null;
+ (element||$('#heading')).focus({preventScroll:true});
+ if(!quiet){
+  if(dir!==0)screenEl.animate([{opacity:0,transform:'translateX('+(dir*34)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:245,delay:54,fill:'backwards',easing:'cubic-bezier(.18,.78,.2,1)'});
+  if(!dir&&focusKey.startsWith('car-'))$('#screen .auto').animate([{opacity:.55,transform:'translateX(10px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'});
+  if(!dir&&focusKey.startsWith('stage-'))$('#screen .notice').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:210});
+ }
+ layoutVars();
  const box=paper.getBoundingClientRect();
- if(box.top<0||box.top>innerHeight-170)scrollBy({top:box.top-14,behavior:quiet?'instant':'smooth'});
+ if(dir!==0&&(box.top<4||box.top>innerHeight-180||box.bottom>innerHeight-6)){
+   const goal=Math.max(10,Math.min(innerHeight-box.height-16,box.top>4?box.top:12));
+   scrollBy({top:box.top-goal,behavior:quiet?'instant':'smooth'});
+ }
 }
-$('.again').onclick=e=>showPick(null,e.detail===0);
+function go(n){const dir=n<step?-1:1;step=n;menu=false;finalPage=false;paintStep(dir)}
+function handle(key){
+ const [act,num]=key.split('-'),i=Number(num);
+ switch(act){
+ case 'pick':S.pick=i;return paintStep();
+ case 'again':S.pick=null;return paintStep(-1);
+ case 'work':if(i!==S.id)S={...initCustomer(i),pick:S.pick,stage:S.stage};return go(2);
+ case 'plan':if(i===S.plan)return;S.plan=i;S.draft=S.sent=null;return paintStep(0,false,key);
+ case 'text':S.sent=null;return go(3);
+ case 'restore':S.draft=null;paintStep(0);$('#message').focus({preventScroll:true});return;
+ case 'send':if(!draft().trim())return;S.sent=draft().trim();return paintStep();
+ case 'revise':S.sent=null;return paintStep(-1);
+ case 'schedule':return go(4);
+ case 'time':if(S.time!==i){S.time=i;S.booked=false;S.logged={};S.clock=0;return paintStep(0,false,key)}return;
+ case 'confirm':S.booked=true;return paintStep();
+ case 'inventory':return go(5);
+ case 'car':if(S.car===i)return;S.car=i;S.matched=false;S.logged={};S.clock=0;return paintStep(0,false,key);
+ case 'match':S.matched=true;return go(6);
+ case 'tick':S.clock=i;$('#slider').value=i;clockControls();return;
+ case 'log':S.logged[S.clock]=!S.logged[S.clock];clockControls();return;
+ case 'recon':return go(7);
+ case 'move':case 'stage':S.stage=act==='move'?Math.min(3,S.stage+1):i;return paintStep(0,false,'stage-'+S.stage);
+ case 'finish':finalPage=true;return paintStep();
+ case 'back':return go(Math.max(1,step-1));
+ case 'jump':return go(i);
+ case 'return':menu=false;return paintStep(-1);
+ case 'restart':S=initCustomer();S.pick=null;return go(1);
+ case 'booking':return $('.copy a.book').click();
+ case 'done':return reveal(false,null);
+ }
+}
+screenEl.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!changing&&b&&!b.disabled)handle(b.dataset.action)});
+stepsButton.onclick=()=>{if(changing)return;menu=!menu;paintStep(menu?1:-1)};
+
 const portal=$('.portal'),paper=$('.paper'),closeDemo=$('.x');
 const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>x*x*(3-2*x), out=x=>1-(1-x)**3;
 let savedY=null,autoY=null,progress=0,isOpen=false,changing=false,tween=0,returnTo=portal;
@@ -475,7 +960,7 @@ function reveal(open,source,keyboard=false){
    if(!cancelScroll&&toY!==sy)window.scrollTo(0,sy+(toY-sy)*ease(t));
  },()=>{
    clean();if(open&&!cancelScroll)autoY=window.scrollY;changing=false;stage.classList.remove('moving');stage.classList.toggle('ready',open);
-   if(!open)showPick(null,true,true);let focusEl=open?(ranking?$('#answer'):$('#question')):(returnTo.offsetParent?returnTo:portal);
+   if(!open)resetTour();let focusEl=open?$('#heading'):(returnTo.offsetParent?returnTo:portal);
    if(!open&&focusEl!==portal){let bb=focusEl.getBoundingClientRect();if(bb.top<0||bb.bottom>innerHeight)focusEl=portal}
    if(!cancelScroll)focusEl.focus({preventScroll:true});
  });
@@ -484,7 +969,7 @@ function reveal(open,source,keyboard=false){
 portal.onclick=e=>reveal(true,portal,e.detail===0);
 closeDemo.onclick=e=>reveal(false,null,e.detail===0);
 document.querySelectorAll('a[href="#example"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();reveal(true,a,e.detail===0)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)reveal(false,null,true)});
-window.addEventListener('resize',layoutVars);layoutVars();if(window.ResizeObserver)new ResizeObserver(layoutVars).observe(paper);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen){if(menu){menu=false;paintStep(-1)}else reveal(false,null,true)}});
+resetTour();window.addEventListener('resize',layoutVars);layoutVars();if(window.ResizeObserver)new ResizeObserver(layoutVars).observe(paper);
 document.addEventListener('keydown',()=>document.body.classList.add('keyboard'));document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard'));
 </script></body></html>

@@ -906,12 +906,15 @@ main{position:relative;isolation:isolate;overflow:clip}
 .hero,.heroGrid{background:transparent}
 .hero{overflow:visible}
 .heroGrid{min-height:clamp(640px,calc(92svh - 90px),970px)}
-#trail,#traces,#beams{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#trail,#traces,#reveal,#beams{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #trail{z-index:-1;isolation:isolate}
 #bead{position:absolute;top:0;left:0;will-change:transform}
 #traces canvas,#beams canvas{display:block;width:100%}
 #traces{opacity:.19}
-#beams{clip-path:inset(0 0 100% 0)}
+#reveal{visibility:hidden}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ #beams{will-change:transform}
+}
 .engine:before{opacity:.61}
 .stage .engine{width:min(134%,860px)}
 .stage .motion{right:0;bottom:0;top:auto}
@@ -1009,6 +1012,57 @@ main{position:relative;isolation:isolate;overflow:clip}
 #info summary{color:#fff}
 #info .infoFoot .book{color:#040326}
 html{scrollbar-color:#365196 #040326;scrollbar-width:thin}
+
+/* In portrait, give the watch dial the centre of the visible first screen. */
+@media (max-width:699px), (max-width:760px) and (min-height:601px){
+ .hero{--bar:clamp(48px,7.4svh,68px);--lane:clamp(178px,36svh,410px)}
+ .hero header{min-height:var(--bar)}
+ .hero .heroGrid{display:grid;grid-template-columns:100%;padding:0 0 22px;gap:0;reading-flow:grid-rows;
+  grid-template-rows:minmax(min-content,calc(50svh - var(--bar) - var(--lane)/2)) auto auto auto}
+ .heroGrid .copy{display:contents}
+ .heroGrid h1{position:relative;z-index:1;grid-row:1;margin:0;padding-block:8px;text-align:center;
+  font-size:clamp(1.78rem,min(11.6vw,7.1svh),4rem);line-height:1.01}
+ .heroGrid .stage{grid-row:2;margin:0;--rest:var(--lane);--disc:clamp(130px,min(46vw,21svh),208px)}
+ .heroGrid .stage .engine{width:min(132%,61svh);mask-image:linear-gradient(transparent 12%,#000 34% 66%,transparent 88%)}
+ .stage .core strong{font-size:clamp(1.7rem,min(9.65vw,4.6svh),2.8rem)}
+ .stage .core small{gap:5px;font-size:clamp(.775rem,min(3.85vw,1.82svh),1.02rem)}
+ .stage .motion{bottom:5px;right:0;background:#040326aa}
+ .heroGrid .copy .book{grid-row:3;z-index:2;margin-top:clamp(6px,1.8svh,22px);min-height:clamp(46px,6.6svh,58px)}
+ .heroGrid .intro{grid-row:4;position:relative;z-index:1;max-width:100%;text-align:center;text-wrap:pretty;
+  font-size:clamp(.94rem,4.08vw,1.14rem);line-height:1.43;margin:clamp(10px,2.2svh,24px) 0 0;color:#e1ebff}
+ #journey{padding-top:clamp(72px,11svh,132px)}
+}
+@media (max-width:699px) and (max-height:650px){
+ .hero{--lane:clamp(156px,33svh,212px)}
+ .heroGrid .intro{line-height:1.33;font-size:.93rem}
+ .heroGrid .copy .book{margin-top:6px}
+ .heroGrid h1{font-size:min(11vw,6.4svh)}
+}
+@media (max-width:699px) and (max-height:520px){
+ .heroGrid h1 span{display:inline}
+ .heroGrid .stage{--disc:126px}
+}
+#future .pipeline{aspect-ratio:auto;padding:4px clamp(14px,2vw,32px);border-radius:20px;background:linear-gradient(130deg,#142666,#080e36 80%)}
+.pipeline button{display:grid;grid-template-columns:1fr 24px;text-align:left;align-items:center;gap:4px 12px;padding:clamp(15px,1.55vw,24px) 0;line-height:1.25}
+.pipeline button b{font-size:clamp(1.15rem,1.7vw,1.55rem)}
+.pipeline button span{grid-column:1;color:#d1dfff;font-size:clamp(.95rem,1.24vw,1.12rem);line-height:1.4;letter-spacing:-.012em}
+.pipeline button .icon{grid-column:2;grid-row:1/3;width:22px;height:22px;transition:transform .18s var(--ease)}
+.pipeline button:focus-visible{outline-offset:0;box-shadow:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pipeline button:hover .icon{transform:translate(2px,-2px)}}
+@media(max-width:760px){
+ #future .pipeline{padding-inline:17px}
+ .chapter{width:min(79%,460px)}
+}
+@media(max-width:760px){
+ .chapter .featureArt,.chapter.even .featureArt{margin-left:0}
+}
+@media (max-width:699px), (max-width:760px) and (min-height:601px){
+ .heroGrid .intro{margin-inline:auto;width:71vw;max-width:100%;text-wrap:balance;font-size:clamp(.91rem,3.92vw,1.075rem);line-height:1.38}
+ .heroGrid .copy .book{width:84%;justify-self:center}
+}
+@media(max-height:700px) and (max-width:699px){
+ .heroGrid .intro{width:calc(100% - 10vw);font-size:.905rem;line-height:1.3}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1016,7 +1070,7 @@ html{scrollbar-color:#365196 #040326;scrollbar-width:thin}
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to the introduction</a>
-<main id="main"><div id="trail" aria-hidden="true"><div id="traces"></div><div id="beams"></div><canvas id="bead"></canvas></div><span id="content"></span>
+<main id="main"><div id="trail" aria-hidden="true"><div id="traces"></div><div id="reveal"><div id="beams"></div></div><canvas id="bead"></canvas></div><span id="content"></span>
 <div class="hero" id="top">
 <header class="wrap"><a class="brand" href="#top">Sterzo Systems</a><nav aria-label="Main"><a href="#example">Try Ruota</a><a href="#products">Products</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav></header>
 <div class="wrap heroGrid">
@@ -1094,13 +1148,13 @@ html{scrollbar-color:#365196 #040326;scrollbar-width:thin}
  <div class="chapterText">
   <div class="eyebrow">In development</div>
   <h2 id="futureTitle">Work the deal.<br> Service the car.</h2>
-  <p>Appraise the trade, compare payments and manage service visits.</p>
+  <p>Start with a trade value, work out the payment, then follow the car when it comes back for service.</p>
   <div class="moreActions"><button data-more="stima">Explore the roadmap <span>+</span></button></div>
  </div>
  <div class="featureArt pipeline">
-  <button data-more="stima"><b>Stima</b>Appraisal</button>
-  <button data-more="desk"><b>Ruota desking</b>Deal options</button>
-  <button data-more="valvola"><b>Valvola</b>Service</button>
+  <button data-more="stima"><b>Stima</b><span>Value a trade-in or a car you’re buying for the lot.</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button data-more="desk"><b>Ruota desking</b><span>See how a trade, down payment or loan term changes the payment.</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button data-more="valvola"><b>Valvola</b><span>Track the repair order, inspection and customer approval.</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
  </div>
 </section>
 <section class="closer" id="contact">
@@ -1153,8 +1207,8 @@ html{scrollbar-color:#365196 #040326;scrollbar-width:thin}
    <details id="desk"><summary>Ruota desking <span>In development</span></summary>
     <p>Compare payment options side by side as you change the down payment, trade-in and loan term.</p>
    </details>
-   <details id="stima"><summary>Stima <span>In development</span></summary><p>Appraisal and valuation for trade-ins and purchases.</p></details>
-<details id="valvola"><summary>Valvola <span>In development</span></summary><p>Service management for repair orders, technician inspections and customer approvals.</p></details>
+   <details id="stima"><summary>Stima <span>In development</span></summary><p>Appraise a car a shopper wants to trade in or one you’re considering buying outright for inventory.</p></details>
+<details id="valvola"><summary>Valvola <span>In development</span></summary><p>Start with a repair order. Follow the technician’s inspection and see which work the customer approves.</p></details>
 
   </div></div>
 <div id="photos"><div class="screenShow">
@@ -1553,7 +1607,7 @@ function bookVisible(){
  const show=rect.top<0||rect.bottom>innerHeight;
  paper.classList.toggle('needBook',show&&(!finalPage||menu));
 }
-addEventListener('scroll',bookVisible,{passive:true});addEventListener('resize',bookVisible);
+addEventListener('scroll',()=>{if(isOpen||changing)bookVisible()},{passive:true});addEventListener('resize',bookVisible);
 
 
 const portal=$('.portal'),paper=$('.paper'),closeDemo=$('.x');
@@ -1741,27 +1795,19 @@ movie.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefau
 
 
 function layoutVars(){
- stage.style.removeProperty('--button-offset');
- const rest=parseFloat(getComputedStyle(stage).getPropertyValue('--rest'));
+ const rest=stage.getBoundingClientRect().height-parseFloat(stage.style.getPropertyValue('--expand')||0);
  stage.dataset.grow=Math.max(0,paper.offsetHeight-rest);
- const box=stage.getBoundingClientRect(),center=box.top+scrollY+rest/2;
- // Keep the dial below the booking button even with a very short viewport.
- const minOffset=(portal.offsetHeight-rest)/2-4;
- const adjust=mediaPhone()?Math.min(0,Math.max(minOffset,innerHeight-center-portal.offsetHeight/2-9)):0;
- stage.dataset.adjust=adjust;
  drawOpening(progress);
 }
 function drawOpening(x){
  progress=x;
  const p=ease(x),a=out(clamp((x-.38)/.62));
  const rad=portal.offsetWidth/2,dx=Math.max(0,paper.offsetWidth/2-rad),dy=Math.max(0,paper.offsetHeight/2-rad);
- const offset=Number(stage.dataset.adjust||0)*(1-p);
  const v=clamp((x-.09)/.91),q=1-(1-v)**3*(1+3*v);
  set('expand',(Number(stage.dataset.grow||0)*p)+'px');set('p',p);set('core-scale',1-.06*Math.sin(Math.PI*clamp(x*3))+.22*p);
  set('fade',1-ease(clamp((x-.12)/.24)));set('opened',ease(clamp((x-.14)/.22)));
  set('arrival',a);set('lift',(1-a)*19+'px');set('shine',Math.sin(Math.PI*x)*.77);
- set('button-offset',offset+'px');
- set('cut',[(1-q)*dy+offset,(1-q)*dx,(1-q)*dy-offset,(1-q)*dx].map(z=>z.toFixed(2)+'px').join(' '));
+ set('cut',[(1-q)*dy,(1-q)*dx,(1-q)*dy,(1-q)*dx].map(z=>z.toFixed(2)+'px').join(' '));
  set('radius',(rad*(1-q)+(mediaPhone()?15:20)*q)+'px');set('tint',(1-ease(clamp((x-.21)/.45)))*.96);
  set('ring',.91+.09*p+.065*Math.sin(Math.PI*x));set('travel',(-7*(1-p))+'deg');
 }
@@ -1780,10 +1826,10 @@ function reveal(open,source,keyboard=false){
  const from=progress,beginY=scrollY;
  // Compute the end geometry before painting the first frame.
  drawOpening(Number(open));
- const rect=paper.getBoundingClientRect(),book=$('.book').getBoundingClientRect();
+ const rect=paper.getBoundingClientRect();
  let targetTop=Math.max(14,(innerHeight-rect.height)/2);
- if(mediaPhone())targetTop=Math.max(12,Math.min(rect.top-book.top+14,innerHeight-rect.height-20));
- if(mediaPhone()&&targetTop<rect.top-book.top+1)targetTop=12;if(watching&&innerHeight<=560&&innerWidth>=520)targetTop=0;
+ if(mediaPhone())targetTop=Math.max(12,(innerHeight-rect.height)/2);
+ if(watching&&innerHeight<=560&&innerWidth>=520)targetTop=0;
  let toY=beginY;
  if(open){
    savedY=source===portal?beginY:null;autoY=null;
@@ -1881,9 +1927,49 @@ $('#infoClose').onclick=()=>featureDialog.close();
 featureDialog.addEventListener('close',stopWatch);
 // Prepaint the light in short strips. Ordinary scrolling only moves the tip and reveals the trail.
 (()=>{
- const main=$('#main'),layer=$('#trail'),dim=$('#traces'),lit=$('#beams'),bead=$('#bead'),g=bead.getContext('2d');
+ const main=$('#main'),dim=$('#traces'),lit=$('#beams'),windowMask=$('#reveal'),bead=$('#bead'),g=bead.getContext('2d');
+ let viewportH=0,bottom=1;
  let lastShape='',frames=[],s=1,w=0,H=0,dpr=1,dist=0,goal=0,base=0,cap=0,job=0,measure=0,prev=0,lastScroll=0;
  const small=matchMedia('(max-width:760px)');
+ // Draw the atom once at display resolution. During the scroll only its
+ // position, spin and end fade change. No canvas readbacks or frame sprites.
+ let radius=0;
+ function paintAtom(){
+  radius=108*s;
+  const size=Math.ceil(2*radius*Math.min(devicePixelRatio||1,2.5));
+  bead.width=bead.height=size;
+  bead.style.width=bead.style.height=2*radius+'px';
+  g.setTransform(size/216,0,0,size/216,size/2,size/2);
+  function mist(x,y,r,stops){
+   const f=g.createRadialGradient(x,y,0,x,y,r);
+   stops.forEach(([offset,c])=>f.addColorStop(offset,c));
+   g.fillStyle=f;g.fillRect(x-r,y-r,2*r,2*r)
+  }
+  const white='#fff',cyan='#72e5ff';
+  mist(0,0,107,[[0,white],[.08,cyan],[.23,'#3796ffdf'],[.56,'#3658fe65'],[1,'#2422ff00']]);
+  g.lineCap='round';
+  for(let i=0;i<3;i++){
+   g.save();g.rotate(-.32+i*Math.PI/3);
+   const r=50+i*2,h=17+i,phase=[-.34,2.76,.92][i];
+   function arc(a,b,width,ink){
+    g.beginPath();g.ellipse(0,0,r,h,0,a,b);g.lineWidth=width;g.strokeStyle=ink;g.stroke()
+   }
+   arc(0,Math.PI*2,4.6,'#5271fa82');
+   arc(0,Math.PI*2,1.45,'#72e5ffed');
+   for(let j=0;j<14;j++){
+    const start=phase-(14-j)*.067;
+    arc(start,start+.071,1.3+j*.14,'rgba(255,255,255,'+(.1+j*.062)+')')
+   }
+   mist(r*Math.cos(phase),h*Math.sin(phase),14,[[0,white],[.23,white],[.34,cyan],[.61,'#22cfff88'],[1,'#1685ff00']]);
+   g.restore()
+  }
+  mist(0,0,37,[[0,white],[.25,white],[.33,cyan],[.66,'#24cfff93'],[1,'#298aff00']]);
+  for(let j=0;j<2;j++){
+   g.rotate(Math.PI/2);
+   const r=j?36:25;
+   g.fillStyle='#efffff';g.beginPath();g.moveTo(-r,0);g.lineTo(0,-2.2);g.lineTo(r,0);g.lineTo(0,2.2);g.fill()
+  }
+ }
  function bounds(el){
   const r=el.getBoundingClientRect(),top=scrollY+r.top;
   return {x:r.left+r.width/2,y:top+r.height/2,left:r.left,right:r.right,top,bottom:top+r.height}
@@ -1895,13 +1981,25 @@ featureDialog.addEventListener('close',stopWatch);
  }
  function paintPath(){
   const m=small.matches;
-  w=main.clientWidth;H=main.offsetHeight;dpr=Math.min(devicePixelRatio||1,m?1.7:1.15,1600/w);
+  const previousBottom=bottom,previousHeight=viewportH;
+  viewportH=innerHeight;
+  bottom=Math.max(1,document.documentElement.scrollHeight-viewportH);
+  w=main.clientWidth;H=main.getBoundingClientRect().height;dpr=Math.min(devicePixelRatio||1,m?1.7:1.15,1600/w);
   s=m?Math.min(.64,w/815):Math.min(1.1,w/1340);
   const start=bounds(portal),finish=bounds($('.closer .book')),sections=[...document.querySelectorAll('.chapter')],boxes=sections.map(bounds);
-  const shape=[w,H,dpr,start.x,start.y,finish.x,finish.y,...boxes.flatMap(b=>[b.top,b.bottom])].join('|');if(lastShape===shape)return;lastShape=shape;
+  const shape=[m,mediaPhone(),w,H,dpr,start.x,start.y,finish.x,finish.y,...boxes.flatMap(b=>[b.top,b.bottom])].join('|');
+  if(lastShape===shape){
+   if(previousBottom!==bottom||previousHeight!==viewportH)syncBeam();
+   return
+  }
+  lastShape=shape;
   const nodes=[[start.x,start.y]];
-  const edge=Math.max(15,Math.min(58,w*.044));
-  nodes.push([m?Math.max(edge,w*.14):Math.min(w-edge,start.x+w*.14),start.y+(boxes[0].top-start.y)*.42]);
+  const edge=m?Math.ceil(57*s+2):Math.max(15,Math.min(70,w*.05));
+  if(mediaPhone()){
+   // Stay to the left of the narrow CTA and introduction.
+   const book=bounds($('.copy .book'));
+   nodes.push([edge,book.y],[edge,book.bottom+$('.intro').offsetHeight+26])
+  }else nodes.push([m?Math.max(edge,w*.14):Math.min(w-edge,start.x+w*.14),start.y+(boxes[0].top-start.y)*.42]);
   boxes.forEach((box,i)=>{
     const right=m?i%2===0:i%2===1;
     const x=right?w-edge:edge;
@@ -1966,8 +2064,7 @@ featureDialog.addEventListener('close',stopWatch);
    if(!lit.firstChild)dim.style.paddingTop=lit.style.paddingTop=y+'px';
    band(dim,y,height,true);band(lit,y,height,false)
   }
-  const size=400*s;
-  bead.width=bead.height=Math.ceil(size*dpr);bead.style.width=bead.style.height=size+'px';
+  paintAtom();
   base=Math.min(length*.1,Math.max(portal.offsetWidth*.75,235*s));
   cap=length;lastScroll=scrollY;updateTarget();dist=goal;tick();
  }
@@ -1977,51 +2074,64 @@ featureDialog.addEventListener('close',stopWatch);
   return [a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q]
  }
  function updateTarget(){
-  const bottom=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  const fraction=clamp(scrollY/bottom);
+  const fraction=clamp(lastScroll/bottom);
   goal=base+(cap-base)*fraction;
   // Keep the head in the viewport even during a long lateral turn on a short screen.
-  let y=lookup(goal)[1],lo=scrollY+innerHeight*.24,hi=scrollY+innerHeight*.86;
+  let y=lookup(goal)[1],lo=lastScroll+viewportH*.24,hi=lastScroll+viewportH*.86;
   if(fraction>0&&fraction<1&&(y<lo||y>hi)){
    const limit=y<lo?lo:hi;let a=0,b=frames.length-1;
    while(b-a>1){let mid=(a+b)>>1;if(frames[mid].y<limit)a=mid;else b=mid}
    goal=Math.max(base,frames[a].l)
   }
  }
- function tick(){if(!job&&frames.length&&!document.hidden)job=requestAnimationFrame(update)}
+ function tick(){
+  if(!frames.length)return;
+  if(paused||reduced.matches||document.hidden){
+   if(job)cancelAnimationFrame(job);
+   job=0;
+   if(paused||reduced.matches){
+    windowMask.style.clipPath='none';
+    windowMask.style.visibility='visible';bead.hidden=true
+   }
+   return
+  }
+  if(!job)job=requestAnimationFrame(update)
+ }
  function update(t){
-  job=0;const freeze=paused||reduced.matches;
-  if(freeze){lit.style.clipPath='none';bead.hidden=true;return}
-  const dt=Math.min(48,Math.max(12,t-prev));prev=t;
+  job=0;
+  // Preserve the 55 ms response on high-refresh screens too.
+  const dt=Math.min(48,Math.max(0,t-prev));prev=t;
   dist+=(goal-dist)*(1-Math.exp(-dt/55));if(Math.abs(goal-dist)<.3)dist=goal;
   const [x,y]=lookup(dist);
-  lit.style.clipPath='inset(0 0 '+Math.max(0,H-y)+'px 0)';
-  bead.hidden=false;bead.style.opacity=clamp((cap-dist-90*s)/(120*s));bead.style.transform='translate3d('+(x-200*s)+'px,'+(y-200*s)+'px,0)';
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,bead.width,bead.height);
-  g.translate(bead.width/2,bead.height/2);g.scale(bead.width/400,bead.height/400);
-  const bubble=(x,y,r,color,alpha=1)=>{g.globalAlpha=alpha;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.globalAlpha=1};
-  for(let j=0;j<35;j++){
-    const [vx,vy]=lookup(dist-j*5.2*s),q=j/35,ox=(vx-x)/s,oy=(vy-y)/s;
-    bubble(ox,oy,7*(1-q)+.55,'#72e5ff',.08+.76*(1-q)**2);
-    const scatter=q*33*Math.sin(j*17.5+t*.003);
-    bubble(ox+scatter,oy+scatter*Math.cos(j*13),2.1-q,'white',.91-q*.8)
-  }
-  glow(g,0,0,93,.8);glow(g,0,0,45,1);bubble(0,0,7,'white');
-  for(let i=0;i<3;i++){
-   const a=i*1.12-.9+Math.cos(t/1000+i)*.21,r=36+i*6,k=t*(i%2?-.003:.003)+i*2.5;
-   g.save();g.rotate(a);g.beginPath();g.strokeStyle='#72e5ffb8';g.lineWidth=1.25;g.ellipse(0,0,r,15,0,0,Math.PI*2);g.stroke();bubble(r*Math.cos(k),15*Math.sin(k),2.8,'white');g.restore()
-  }
+  const gap=Math.max(0,H-y);
+  if(windowMask.style.visibility!=='visible')windowMask.style.visibility='visible';
+  // Clip the stationary artwork at the tip without moving page-sized layers.
+  windowMask.style.clipPath='inset(0 0 '+gap+'px 0)'
+  if(bead.hidden)bead.hidden=false;
+  const opacity=clamp((cap-dist-90*s)/(120*s));
+  if(opacity!==1||bead.style.opacity!=='1')bead.style.opacity=opacity;
+  bead.style.transform='translate3d('+(x-radius)+'px,'+(y-radius)+'px,0) rotate('+(dist-base)*.0028+'rad)';
   if(dist!==goal)tick()
  }
  function revise(){
   clearTimeout(measure);
   measure=setTimeout(()=>{if(changing){revise();return}paintPath()},120)
  }
- addEventListener('scroll',()=>{if(frames.length&&scrollY!==lastScroll){lastScroll=scrollY;updateTarget();tick()}},{passive:true});
+ addEventListener('scroll',()=>{
+  if(!frames.length||paused||reduced.matches)return;
+  const top=scrollY;
+  if(top===lastScroll)return;
+  lastScroll=top;updateTarget();tick()
+ },{passive:true});
  addEventListener('resize',revise);
- new ResizeObserver(revise).observe(main);
- reduced.addEventListener('change',tick);motion.addEventListener('click',tick);
- document.addEventListener('visibilitychange',tick);
+ const observer=new ResizeObserver(revise);
+ observer.observe(main);observer.observe(document.body);
+ function syncBeam(){
+  if(frames.length&&!paused&&!reduced.matches){lastScroll=scrollY;updateTarget()}
+  tick()
+ }
+ reduced.addEventListener('change',syncBeam);motion.addEventListener('click',syncBeam);
+ document.addEventListener('visibilitychange',syncBeam);
  paintPath()
 })();
 document.querySelectorAll('a[href^="#"]:not([href="#example"])').forEach(a=>a.addEventListener('click',e=>{

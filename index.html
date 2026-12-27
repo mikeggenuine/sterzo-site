@@ -21,117 +21,209 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/main.css">
-<link rel="stylesheet" href="/assets/booking.css">
-<script src="/assets/booking.js" defer></script>
-<script src="/assets/main.js" defer></script>
-</head>
-<body data-page="home" id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a class="logo" href="/" aria-label="Sterzo home"><img src="/assets/sterzo.svg" width="176" height="32" alt="Sterzo Systems"></a>
-<nav aria-label="Main" id="links">
-<a href="/#products">Platform</a>
-<a href="/tour/">Interactive tour</a>
-<a href="/#roadmap">Roadmap</a>
-<a href="/demo/">60-second demo</a>
-</nav>
-<a class="book button" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1">Book a demo <span aria-hidden="true">↗</span></a>
-<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links" hidden><span></span><span></span></button>
-</div></header>
-<main id="main">
-<section class="hero" aria-label="A shopper story" aria-roledescription="carousel">
-<div id="stories" aria-live="polite"><div class="scene coupe" id="scene0" >
-<div class="visual"><img src="/assets/coupe.webp" alt="" fetchpriority="high">
-<div class="callout"><span class="signal"></span><div><b>Maya Chen</b>Asked about a blue coupe</div></div>
-<small>AI artwork · Sample data</small></div>
-<div class="wrap message">
-<p class="kicker">The sales platform for independent dealers.</p>
-<h1>Who already <br>asked for <br>this car<span>?</span></h1>
-<p class="sub">A blue coupe just rolled in. See who asked for this car and who wanted one like it.</p>
-<div class="actions"><a class="button play" href="/demo/"><i aria-hidden="true"></i>Watch demo <small>1:00</small></a><a class="plain" href="/tour/#example">Try it yourself <span>→</span></a></div>
-</div></div><div class="scene lot" id="scene1" hidden>
-<div class="visual"><img src="/assets/lot.webp" alt="" loading="lazy">
-<div class="callout"><span class="signal"></span><div><b>Suggested reply</b>Want a video of the coupe?</div></div>
-<small>AI artwork · Sample data</small></div>
-<div class="wrap message">
-<p class="kicker">The sales platform for independent dealers.</p>
-<h2>What did <br>you promise <br>the buyer<span>?</span></h2>
-<p class="sub">Maya asked for a text. Sterzo drafts a reply. Your rep checks the details, edits it and taps Send.</p>
-<div class="actions"><a class="button play" href="/demo/"><i aria-hidden="true"></i>Watch demo <small>1:00</small></a><a class="plain" href="/tour/#example">Try it yourself <span>→</span></a></div>
-</div></div><div class="scene rear" id="scene2" hidden>
-<div class="visual"><img src="/assets/rear.webp" alt="" loading="lazy">
-<div class="callout"><span class="signal"></span><div><b>Maya Chen</b>Can you show me the back seat?</div></div>
-<small>AI artwork · Sample data</small></div>
-<div class="wrap message">
-<p class="kicker">The sales platform for independent dealers.</p>
-<h2>What does <br>Maya want <br>to see<span>?</span></h2>
-<p class="sub">The back seat. Open the conversation before you call, text or email so you can pick up where she left off.</p>
-<div class="actions"><a class="button play" href="/demo/"><i aria-hidden="true"></i>Watch demo <small>1:00</small></a><a class="plain" href="/tour/#example">Try it yourself <span>→</span></a></div>
-</div></div></div>
-<div class="wrap switch" hidden><button aria-controls="scene0" aria-pressed="true"><span>01</span>Inventory</button><button aria-controls="scene1" aria-pressed="false"><span>02</span>Follow-up</button><button aria-controls="scene2" aria-pressed="false"><span>03</span>Conversation</button></div></section>
-<section class="product" id="products">
-<div class="wrap">
-<div class="label">Live today</div>
-<div class="featureTitle"><h2>From the first inquiry <br>to the next call.</h2>
-<p>Start with the systems your store already uses. Bring in inventory from your DMS and put the shopper’s request next to the car.</p></div>
-<div class="productGrid">
-<div id="benefits">
-<details open><summary>Sales and follow-up</summary>
-<p>Sterzo scores leads and explains why. Open a shopper’s texts, calls and emails, see who needs a reply and plan the next follow-up. Your salesperson decides what to send.</p>
-<a href="/tour/#example">Choose who to call first →</a></details>
-<details><summary>Inventory and Marketplace</summary>
-<p>Match daily inventory imports with shoppers who asked for a similar car. Use Marketplace Helper to prepare a listing, check the details and record where your team posted it.</p>
-<a href="/demo/#listing">See the listing draft →</a></details>
-<details id="recon"><summary>Check-in and reconditioning</summary>
-<p>In Rifinito, scan the VIN at arrival, record mileage and keys, photograph damage and assign work. Follow the car through bodywork, detailing and photography.</p>
-<a href="/tour/#recon">Explore Rifinito →</a></details>
+<link rel="stylesheet" href="/assets/experience.css">
+<link rel="stylesheet" href="/assets/booking.css"><style>
+footer .socialLinks{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin:0 auto 18px;max-width:100%;padding-bottom:14px;border-bottom:1px solid #aec4ff40}
+footer .socialLinks a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#e7edff;font:600 14px/1.35 DM,system-ui,sans-serif;text-decoration:none;letter-spacing:normal}
+footer .socialLinks span{color:#9cb7ff}footer .socialLinks a:hover,footer .socialLinks a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){footer .socialLinks{justify-content:center;gap:0 16px}}
+</style></head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the introduction</a>
+<main id="main"><div id="trail" aria-hidden="true"><div id="traces"></div><div id="reveal"><div id="beams"></div></div><canvas id="bead"></canvas></div><span id="content"></span>
+<div class="hero" id="top"><div class="starscape" aria-hidden="true"></div>
+<header class="wrap mast">
+ <a class="brand" href="/" aria-label="Sterzo home"><img src="/assets/short.svg" width="162" height="18" alt="Sterzo"></a>
+ <nav id="links" aria-label="Main">
+  <a href="#products">Platform</a><a href="#example">Interactive demo</a><a href="#roadmap">Roadmap</a><a href="/demo/">60s film</a>
+ </nav>
+ <a class="talk" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+ <button id="navToggle" aria-expanded="false" aria-controls="links" aria-label="Main menu"><span></span><span></span></button>
+</header>
+<div class="wrap heroGrid">
+ <div class="copy">
+  <div class="opening">
+   <div class="eyeline">The sales platform for independent dealers</div>
+   <h1>Know who to<br><em>call next.</em></h1>
+  </div>
+  <p class="intro">See which buyers are waiting, what your team promised and who’s ready for a test drive.</p>
+  <a class="book" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1">Book a demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="filmLink" href="#example">Try the interactive demo <span aria-hidden="true">→</span></a>
+ </div>
+<div class="stage">
+<div class="engine" aria-hidden="true">
+<div class="incline"><canvas class="dust" width="1024" height="1024"></canvas></div><svg class="halo" viewBox="-400 -400 800 800" fill="none" stroke="#5475fc">
+<g id="rings"></g></svg>
+<div class="rim"><svg class="turbine" viewBox="-400 -400 800 800" fill="none" stroke="#aec4ff"><g id="track"></g></svg></div>
+<div class="rim two"><svg class="turbine" viewBox="-400 -400 800 800" fill="none" stroke="#aec4ff"><use href="#track"/></svg></div>
 </div>
-<div class="sample" aria-live="polite">
-<div class="card">
-<div class="topline"><strong>Sterzo</strong><span>Sample data</span></div>
-<div class="carrow"><img src="/assets/coupe.webp" alt=""><div><b>Blue coupe</b><span>Shopper list</span></div></div>
-<small>LOOKING FOR A SIMILAR CAR</small>
-<div class="contact"><b>MC</b>Maya Chen<span>Text requested</span></div>
-<blockquote>“Can you text me if a blue coupe comes in?”</blockquote>
+<button class="portal" aria-label="Play the 60-second Sterzo film" aria-haspopup="dialog" aria-controls="galaxyFilm" type="button">
+<svg aria-hidden="true" viewBox="-150 -150 300 300" class="dial" fill="none" stroke="#aec4ff">
+<circle r="147" opacity=".34" stroke-width="1"/>
+<circle r="130" opacity=".88" stroke-width="2" stroke-dasharray="36 204 6 80 12 94 92 293" transform="rotate(40)"/>
+<circle r="142" stroke="#fff" stroke-dasharray="1 6.437" stroke-width="5" opacity=".65"/>
+<path d="M-4 -141L0 -134 4 -141Z" fill="white" stroke="none"/>
+</svg>
+<span class="core"><strong><img width="122" src="/assets/short.svg" alt="Sterzo"></strong><span class="playDisc" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#030126" d="M8 4Q8 2 10 3L30 15Q32 16 30 17L10 29Q8 30 8 28Z"/></svg></span><small>Watch video</small><span class="runtime">1:00</span></span></button>
+<section inert class="paper" id="example" aria-labelledby="heading" tabindex="-1">
+<div id="cinema" hidden>
+<div class="showHead"><b id="sourceName">Sterzo</b><span>Fictional demo</span><span id="countdown">1 / 7</span><button id="exitMovie" aria-label="Close walkthrough"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="segments" aria-hidden="true"></div>
+<div class="storyWindow" role="group" aria-label="Dealer walkthrough" tabindex="-1"></div>
+<div class="transport">
+<button id="rewind" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="playMovie">Pause</button>
+<button id="forward" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="myTurn">Try it yourself</button>
 </div>
-<div class="card" hidden>
-<div class="topline"><strong>Marketplace</strong><span>Example draft</span></div>
-<img class="wide" loading="lazy" src="/assets/coupe.webp" alt="Illustrated blue coupe">
-<b>Blue coupe</b>
-<p>Before posting, confirm vehicle details, price and photos.</p>
+<button id="showBook" class="finishCta">Book a demo <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 </div>
-<div class="card" hidden>
-<div class="topline"><strong>Rifinito</strong><span>Sample data</span></div>
-<div class="carrow"><img src="/assets/coupe.webp" alt=""><div><b>Blue coupe</b><span>Arrival inspection</span></div></div>
-<div class="stage">Keys and mileage<b>Recorded</b></div><div class="stage">Detailing<b>In progress</b></div><div class="stage">Photos<b>Waiting</b></div>
-</div>
-<small>Illustrative screens · AI artwork</small>
+<div class="paperTop"><strong id="appname">Sterzo</strong><span class="sample">Fictional demo</span>
+<button type="button" class="compactBook">Book a demo</button><button id="steps" type="button" aria-controls="screen" aria-expanded="false">1 of 7</button>
+<button type="button" class="x" aria-label="Close demo and return to galaxy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="rail" aria-hidden="true"></div><div class="paperBody"><div id="screen"></div></div>
+</section>
+<button class="motion" aria-label="Pause motion" title="Pause motion" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
 </div>
-</div></section>
-<section class="road" id="roadmap"><div class="wrap">
-<div class="label">Roadmap · Planned capabilities</div>
-<h2>One car, from appraisal <br>to the next trade.</h2>
-<div class="roadGrid">
-<figure><img loading="lazy" src="/assets/garage.webp" alt="Illustration of a tire inspection, a walkaround and a vehicle lift."><figcaption>AI artwork · Roadmap concept</figcaption></figure>
-<div class="plans">
-<details open><summary>One VIN scan</summary><p>Start in Stima with an appraisal. When the car arrives, carry the original inspection into Rifinito so the team can spot new damage and assign recon work.</p></details>
-<details><summary>Sterzo Studio and Publisher</summary><p>Use approved photos to prepare a walkaround and social posts. Review each organic post and paid Meta proposal separately before anything goes out.</p></details>
-<details><summary>Desking and the owner’s board</summary><p>Compare payment options. See which shoppers are waiting, which vehicles are stuck and which ads led to visits. Flag promotions for review after a confirmed sale.</p></details>
-<details><summary>Service with Valvola</summary><p>Follow a repair order from inspection to customer approval. Keep that service history in view when the vehicle comes back as a trade.</p></details>
-<a class="plain" href="/demo/#roadmap">Watch the roadmap <span>→</span></a>
-</div></div></div></section>
-<section class="end" id="contact"><div class="wrap">
-<div class="label">Sterzo Systems</div>
-<h2>One platform for the <br>whole dealership.</h2>
-<div class="actions"><a class="book button" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1">Book a demo <span aria-hidden="true">↗</span></a><a class="plain" href="/tour/">Explore the interactive tour →</a></div>
-</div></section>
-</main>
-<footer><div class="wrap">
-<div class="foot"><a class="logo" href="/"><img src="/assets/sterzo.svg" width="176" height="32" alt="Sterzo Systems"></a><a href="mailto:hello@sterzo.app">hello@sterzo.app</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#top">Back to top ↑</a></div>
-<p>© 2026 Sterzo Systems, LLC. Meta, Facebook, Instagram and Marketplace are trademarks of Meta Platforms, Inc. Sterzo Systems is not affiliated with or endorsed by Meta.</p>
-</div></footer>
+</div>
+<div class="wrap below"><a href="#products"><svg class="icon"><use href="#down"/></svg>Explore the platform</a><button id="playShort">Watch the 39-second tour <span aria-hidden="true" class="playMark"></span></button></div>
+<div id="journey">
+<section id="products" class="chapter tale" aria-labelledby="storyTitle">
+ <div class="chapterText">
+  <div class="eyebrow">On the lot <span>Live today</span></div>
+  <h2 id="storyTitle">A blue coupe<br>just came in.</h2>
+  <div id="caseCopy" aria-live="polite">
+   <p id="case0">Maya asked for a text if you got one. When your DMS feed brings the car into inventory, check the shopper list to find her request.</p>
+   <p id="case1" hidden>Pull up Maya’s last conversation. Sterzo suggests a reply with the car in mind. Your salesperson checks the details and edits the draft.</p>
+   <p id="case2" hidden>Your rep decides when to send the text. A teammate can pick up the conversation, see the history and follow through on a visit.</p>
+  </div>
+  <div class="storyTabs" role="group" aria-label="Explore the coupe story">
+   <button aria-pressed="true" aria-controls="case0">Inventory</button>
+   <button aria-pressed="false" aria-controls="case1">Follow-up</button>
+   <button aria-pressed="false" aria-controls="case2">Conversation</button>
+  </div>
+  <div class="moreActions"><a href="/demo/">Watch Maya’s story <span>↗</span></a><button data-more="photos">See examples <span>+</span></button></div>
+ </div>
+ <div class="vignette">
+  <div class="shot"><img src="/assets/coupe.webp" alt="Blue coupe on a dealership lot at dusk"><div class="note"><span>MC</span><div><b>Maya Chen</b>“Can you text me if a blue coupe comes in?”</div></div></div>
+  <div class="shot" hidden><img loading="lazy" src="/assets/lot.webp" alt="A salesperson with a phone at the dealership"><div class="note"><span>✧</span><div><b>Suggested reply</b>“Maya, a blue coupe just came in. Want a quick video?”</div></div></div>
+  <div class="shot" hidden><img loading="lazy" src="/assets/rear.webp" alt="Inside the coupe"><div class="note"><span>MC</span><div><b>Maya Chen</b>“Yes, please! Can I come by at four?”</div></div></div>
+  <small>AI artwork · Fictional example</small>
+ </div>
+</section>
+<section id="sales-demo" class="chapter even" aria-labelledby="salesTitle">
+ <div class="chapterText">
+  <div class="eyebrow">Sterzo Sales <span>Live today</span></div>
+  <h2 id="salesTitle">Five shoppers.<br>One first call.</h2>
+  <p>Choose a buyer. Compare your pick with Sterzo’s AI ranking, review the suggested reply and set a visit. Every shopper in the demo is fictional.</p>
+  <div class="moreActions"><a href="#example">Try it yourself <span>↗</span></a><button data-more="sales">Sales features <span>+</span></button></div>
+ </div>
+ <a class="leadDesk" href="#example" aria-label="Open the seven-step demo with five fictional shoppers">
+  <div class="deskHead"><img src="/assets/short.svg" alt="Sterzo" width="95"><span>Sample leads</span></div>
+  <div class="leadRow pickedLead"><span>TA</span><div><b>Tanya</b>Can I stop by this afternoon?</div><strong>90</strong></div>
+  <div class="leadRow"><span>CH</span><div><b>Chris</b>I have a trade and want to buy this week.</div><strong>80</strong></div>
+  <div class="leadRow"><span>LU</span><div><b>Luis</b>Could I test drive it next week?</div><strong>55</strong></div>
+  <div class="whyNow">Why Tanya? <span>She wants to visit today and asked about financing.</span></div>
+ </a>
+</section>
+<section id="recon" class="chapter" aria-labelledby="reconTitle">
+ <div class="chapterText">
+  <div class="eyebrow">Rifinito <span>Live today</span></div>
+  <h2 id="reconTitle">What’s holding<br>up this car?</h2>
+  <p>Scan the VIN at check-in. Record damage and keys, assign work to staff or vendors and see what’s left before the car hits the lot.</p>
+  <div class="moreActions"><button data-more="rifinito">Explore recon <span>+</span></button><button id="shortTour">39-second tour <span aria-hidden="true" class="playMark"></span></button></div>
+ </div>
+ <div class="vignette shop"><img src="/assets/garage.webp" loading="lazy" alt="Vehicle inspection, walkaround and service bay"><div class="progressLine"><b>Check-in</b><b>Detailing</b><b>Photos</b><b>On lot</b></div><small>AI artwork · Sample progress</small></div>
+</section>
+<section class="chapter even horizon" id="roadmap" aria-labelledby="futureTitle">
+ <div class="chapterText">
+  <div class="eyebrow">Roadmap <span>Planned</span></div>
+  <h2 id="futureTitle">One car, from<br>bid to sale.</h2>
+  <p>Follow one vehicle from the first appraisal through recon, advertising, sale and its next service visit.</p>
+  <div class="moreActions"><button id="watchPlan">Watch the roadmap <span aria-hidden="true" class="playMark"></span></button><button data-more="stima">See plans <span>+</span></button></div>
+ </div>
+ <div class="plans">
+  <details open><summary>One VIN scan</summary><p>Appraise in Stima or check in with Rifinito. If you buy the car, carry the appraisal into check-in. Compare both inspections to spot new damage on arrival.</p></details>
+  <details><summary>Studio and Publisher</summary><p>Sterzo Studio would turn lot photos into walkarounds and listing graphics. In Sterzo Publisher, managers could review organic social posts, scheduling and paid Meta ads before anything runs.</p></details>
+  <details><summary>Desking</summary><p>Compare payments as the trade, cash down or loan term changes. Keep the figures tied to the same buyer and car.</p></details>
+  <details><summary>Owner’s Board and ad results</summary><p>See which employees need help, which cars are stuck and which campaigns led to visits and sales. Show unmatched spend and flag ads to stop when a car sells.</p></details>
+  <details><summary>Service with Valvola</summary><p>Follow repair orders from inspection to customer approval. Keep service history available for the next trade.</p></details>
+ </div>
+</section>
+<section class="closer" id="contact">
+ <h2>One platform for the<br> whole dealership.</h2>
+ <a class="book" href="https://tally.so/r/aOY21B?page=home&amp;consent_wording_version=sterzo-sms-consent-v1">Book a demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+ <div class="directContact"><a id="addr" href="mailto:hello@sterzo.app">hello@sterzo.app</a><button type="button" id="copy" aria-live="polite" hidden>Copy address</button></div>
+</section>
+</div>
+</main><footer class="wrap"><div class="socialLinks" role="navigation" aria-label="Social media"><a href="https://www.facebook.com/profile.php?id=61597808192713" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/sterzosystems/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael-giordano-auto/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@lowmilemike" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@sterzosystems" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></div><div class="footline"><span>© 2026 Sterzo Systems, LLC</span><div class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a href="#top">Back to top ↑</a></div>
+<p>Sterzo, Rifinito, Stima and Valvola are products of Sterzo Systems, LLC.</p><p>Meta, Facebook, Instagram and Marketplace are trademarks of Meta Platforms, Inc. Sterzo Systems is not affiliated with or endorsed by Meta.</p></footer>
+<dialog id="galaxyFilm" aria-label="Sterzo in 60 seconds">
+<button type="button" aria-label="Close video" autofocus>×</button>
+<video playsinline controls preload="none" aria-label="Sterzo in 60 seconds">
+<source src="/assets/sterzo-60.mp4" type="video/mp4">
+<track kind="captions" label="English" srclang="en" src="/assets/sterzo.en.vtt">
+</video></dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+<div class="infoHead"><h2 id="infoTitle">What’s live today?</h2><button id="infoClose" aria-label="Close details">×</button></div>
+<div class="infoBody">
+<div id="available" class="products"><div class="list">
+<details id="sales">
+<summary>Sterzo <span>Live</span></summary>
+<p>The sales platform for independent dealers.</p>
+<ul class="jobs">
+<li><h3>Where do new leads go?</h3>Lead emails from your providers land in Sterzo. Add walk-ins and phone calls or import your existing list.</li>
+<li><h3>Who should I call first?</h3>Sterzo uses AI to rank leads, explains each score and shows the next step. Your team gets an alert when a new lead comes in.</li>
+<li><h3>Who contacted this buyer?</h3>Call, text or email from the lead. Review the conversation history and logged activity to see who followed up and when.</li>
+<li><h3>What should I say?</h3>Sterzo drafts a reply to help set up a visit or test drive. Your salesperson can edit it and decides when to send it.</li>
+<li><h3>Who needs a follow-up?</h3>Set an appointment, change the time or log a visit. See who needs a follow-up and what to do next.</li>
+<li><h3>Who’s looking for this car?</h3>Import inventory daily from your dealer management system (DMS). When a car arrives, check the wanted list to see who’s looking for it.</li>
+<li><h3>What’s already on Marketplace?</h3>Use Marketplace Helper in Sterzo to prepare listings. Your team posts them on Facebook Marketplace and records which cars are listed.</li>
+<li><h3>Can I text this shopper?</h3>Record texting consent and see when a shopper has opted out of calls, texts or email.</li>
+</ul>
+</details>
+<details id="rifinito">
+<summary>Rifinito <span>Live</span></summary>
+<p>Car check-in and reconditioning. See where each car is, who has it and what’s left before it’s ready to sell.</p>
+<ul class="jobs">
+<li><h3>What just came in?</h3>Scan the VIN and record mileage, color and keys when the car arrives.</li>
+<li><h3>Was that damage there before?</h3>Mark damage on the car diagram and take photos during check-in.</li>
+<li><h3>Who has the car?</h3>Email job requests to the department or outside vendor handling the work.</li>
+<li><h3>What’s holding it up?</h3>Track bodywork, detailing and photography through to the sales lot.</li>
+</ul>
+</details>
+</div></div>
+<div id="planned"><div class="routeList">
+   <details id="studio"><summary>Sterzo Studio <span>Planned</span></summary>
+    <p>Turn photos and footage from the lot into walkaround videos, listing graphics and social posts.</p>
+   </details>
+   <details><summary>Sterzo Publisher <span>Planned</span></summary>
+    <p>Plan a week of organic social posts for Facebook and Instagram. Review the photos and captions, then choose when each post goes out.</p>
+   </details>
+   <details><summary>Paid Meta ads <span>Planned</span></summary>
+    <p>Manage Facebook and Instagram campaigns. Choose the vehicles to feature, set the audience and approve the budget before spending.</p>
+   </details>
+   <details id="desk"><summary>Desking <span>In development</span></summary>
+    <p>Compare payment options side by side as you change the down payment, trade-in and loan term.</p>
+   </details>
+   <details id="stima"><summary>Stima <span>In development</span></summary><p>Scan once for appraisal or check-in. When you buy the car, compare the appraisal with the arrival inspection in Rifinito.</p></details>
+<details id="valvola"><summary>Valvola <span>In development</span></summary><p>Start with a repair order. Follow the technician’s inspection and see which work the customer approves.</p></details>
+
+  </div></div>
+<div id="photos"><div class="screenShow">
+<button id="watch" type="button" aria-label="Watch a short walkthrough of three illustrated examples"><svg viewBox="0 0 18 18" width="15" aria-hidden="true"><path d="M3 2L16 9 3 16Z" fill="currentColor"/></svg> View illustrated examples</button>
+<div class="shotView" id="shotView"><div class="film"><img src="/assets/lead.webp" alt="" decoding="sync"></div></div>
+<div class="caption"><b id="shotTitle">Sterzo · Lead priority</b><p id="shotCopy"></p><small>Illustration · Fictional data</small></div>
+<div class="screenTools"><button type="button" id="prevShot" aria-label="Previous screen">←</button><span id="position">1 / 3</span><button type="button" id="nextShot" aria-label="Next screen">→</button><button type="button" id="skipShot" hidden>Skip</button></div>
+<button type="button" class="productsBook" hidden>Book a demo</button>
+</div></div>
+</div>
+<div class="infoFoot"><button id="detailsSwitch">Illustrated examples</button><button class="book">Book a demo</button></div></dialog>
 <dialog id="booking" aria-labelledby="bookingTitle">
 <div class="bookHead"><div class="sweep" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><div class="bookBrand"><img src="/assets/sterzo.svg" width="176" height="32" alt="Sterzo Systems"></div><button class="closeForm" type="button" aria-label="Close booking form">×</button>
 <h2 id="bookingTitle" tabindex="-1">Book a demo</h2><p id="after">We’ll reach out to arrange a walkthrough of Sterzo and Rifinito.</p></div>
@@ -140,5 +232,5 @@
 <div id="bookingForms"></div>
 <div class="formHelp"><a id="directForm" href="https://tally.so/r/aOY21B" target="_blank" rel="noopener noreferrer">Open form in a new tab ↗</a><a href="mailto:hello@sterzo.app">hello@sterzo.app</a></div>
 </dialog>
-
-</body></html>
+<script src="/assets/booking.js"></script>
+<script src="/assets/experience.js"></script></body></html>

@@ -1028,7 +1028,12 @@ html{scrollbar-color:#365196 #030126;scrollbar-width:thin}
 .brand img{width:clamp(116px,17vw,175px);height:auto;display:block}
 @media(max-width:760px){nav a{display:none!important}nav a:first-child{display:flex!important}}
 </style>
-<link rel="stylesheet" href="/assets/booking.css"></head>
+<link rel="stylesheet" href="/assets/booking.css"><style>
+footer .socialLinks{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin:0 auto 18px;max-width:100%;padding-bottom:14px;border-bottom:1px solid #aec4ff40}
+footer .socialLinks a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#e7edff;font:600 14px/1.35 DM,system-ui,sans-serif;text-decoration:none;letter-spacing:normal}
+footer .socialLinks span{color:#9cb7ff}footer .socialLinks a:hover,footer .socialLinks a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){footer .socialLinks{justify-content:center;gap:0 16px}}
+</style></head>
 <body data-page="tour">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -1128,7 +1133,7 @@ html{scrollbar-color:#365196 #030126;scrollbar-width:thin}
  <div class="directContact"><a id="addr" href="mailto:hello@sterzo.app">hello@sterzo.app</a><button type="button" id="copy" aria-live="polite" hidden>Copy address</button></div>
 </section>
 </div>
-</main><footer class="wrap"><div class="footline"><span>© 2026 Sterzo Systems, LLC</span><div class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a href="#top">Back to top ↑</a></div>
+</main><footer class="wrap"><div class="socialLinks" role="navigation" aria-label="Social media"><a href="https://www.facebook.com/profile.php?id=61597808192713" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/sterzosystems/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael-giordano-auto/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@lowmilemike" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@sterzosystems" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></div><div class="footline"><span>© 2026 Sterzo Systems, LLC</span><div class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a href="#top">Back to top ↑</a></div>
 <p>Sterzo, Rifinito, Stima and Valvola are products of Sterzo Systems, LLC.</p><p>Meta, Facebook, Instagram and Marketplace are trademarks of Meta Platforms, Inc. Sterzo Systems is not affiliated with or endorsed by Meta.</p></footer>
 <dialog id="info" aria-labelledby="infoTitle">
 <div class="infoHead"><h2 id="infoTitle">What’s live today?</h2><button id="infoClose" aria-label="Close details">×</button></div>
@@ -1163,8 +1168,8 @@ html{scrollbar-color:#365196 #030126;scrollbar-width:thin}
    <details id="studio"><summary>Sterzo Studio <span>Planned</span></summary>
     <p>Turn photos and footage from the lot into walkaround videos, listing graphics and social posts.</p>
    </details>
-   <details><summary>Social media management <span>Planned</span></summary>
-    <p>Plan a week of organic posts for Facebook and Instagram. Review the photos and captions, then choose when each post goes out.</p>
+   <details><summary>Sterzo Publisher <span>Planned</span></summary>
+    <p>Plan a week of organic social posts for Facebook and Instagram. Review the photos and captions, then choose when each post goes out.</p>
    </details>
    <details><summary>Paid Meta ads <span>Planned</span></summary>
     <p>Manage Facebook and Instagram campaigns. Choose the vehicles to feature, set the audience and approve the budget before spending.</p>
@@ -1172,7 +1177,7 @@ html{scrollbar-color:#365196 #030126;scrollbar-width:thin}
    <details id="desk"><summary>Desking <span>In development</span></summary>
     <p>Compare payment options side by side as you change the down payment, trade-in and loan term.</p>
    </details>
-   <details id="stima"><summary>Stima <span>In development</span></summary><p>Appraise a car a shopper wants to trade in or one you’re considering buying outright for inventory.</p></details>
+   <details id="stima"><summary>Stima <span>In development</span></summary><p>Scan once for appraisal or check-in. When you buy the car, compare the appraisal with the arrival inspection in Rifinito.</p></details>
 <details id="valvola"><summary>Valvola <span>In development</span></summary><p>Start with a repair order. Follow the technician’s inspection and see which work the customer approves.</p></details>
 
   </div></div>
@@ -1583,7 +1588,7 @@ const reelF=[
  '<div class="ticketF listingF">'+badge('Marketplace','Listing draft')+carF('suv',1)+'<div class="approvalF rise">'+tickF+'4Runner · Ready to post</div></div>'],
  ['Sterzo Studio','From lot to screen.','Turn vehicle photos into videos and social graphics.',
  stillF('filmA')+stripArt()],
- ['Social media','Plan organic posts.','Review and schedule Facebook and Instagram posts.',
+ ['Sterzo Publisher','Plan organic posts.','Review and schedule Facebook and Instagram posts.',
  '<div class="postF">'+badge('Organic post','Draft')+stillF('filmB')+'<div class="postText rise">Where would you take this 4Runner?</div></div>'],
  ['Meta ads','Manage paid ads.','Choose who sees the ad and approve the budget.',
  '<div class="adsF">'+stillF('filmC')+'<div><b>Meta campaign</b><span class="rise">Local shoppers</span><span class="rise">Budget review</span><strong class="rise">Approval needed</strong></div></div>'],

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#0E1A24"/>
-  <circle cx="32" cy="34" r="19" fill="none" stroke="#FFFFFF" stroke-width="7"/>
-  <path d="M32 6V17" stroke="#8AA2FF" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+<title id="t">Sterzo favicon, simplified Z (draft v0.3)</title>
+<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72E5FF"/><stop offset="1" stop-color="#16ACFF"/></linearGradient></defs>
+<path d="M14.32 0H49.68A14.32 14.32 0 0 1 64 14.32V49.68A14.32 14.32 0 0 1 49.68 64H14.32A14.32 14.32 0 0 1 0 49.68V14.32A14.32 14.32 0 0 1 14.32 0Z" fill="url(#ig)"/><path d="M14.88 17.16Q15.3 16.25 16.31 16.25L51.47 16.25Q52.48 16.25 53.11 17.03L54.37 18.61Q55 19.4 54.17 19.98L40.58 29.53Q39.75 30.11 38.74 30.11L30.65 30.11Q29.64 30.11 30.46 29.53L37.79 24.39Q38.62 23.81 37.61 23.81L12.84 23.81Q11.84 23.81 12.26 22.89ZM49.12 46.84Q48.7 47.75 47.69 47.75L12.53 47.75Q11.52 47.75 10.89 46.97L9.63 45.39Q9 44.6 9.83 44.02L23.42 34.47Q24.25 33.89 25.26 33.89L33.35 33.89Q34.36 33.89 33.54 34.47L26.21 39.61Q25.38 40.19 26.39 40.19L51.16 40.19Q52.16 40.19 51.74 41.11Z" fill="#030126"/>
 </svg>

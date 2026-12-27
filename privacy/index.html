@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#060B12">
+<meta name="theme-color" content="#030126">
 <title>Privacy Policy | Sterzo Systems</title>
 <meta name="description" content="How Sterzo Systems, LLC handles information collected through sterzo.app.">
 <link rel="canonical" href="https://sterzo.app/privacy/">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <style>
+@font-face{font-family:DM;src:url(/assets/DMSans_400Regular.ttf) format('truetype');font-weight:400 549;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/DMSans_700Bold.ttf) format('truetype');font-weight:550 950;font-display:swap}
+h1,h2{overflow-wrap:anywhere;letter-spacing:-.04em}body{overflow-wrap:anywhere}
 :root{
-  --bg:#060B12; --fg:#E7EDF0; --muted:#93A4AF; --line:rgba(120,150,190,.22); --edge:rgba(138,162,255,.36);
+  --bg:#030126; --fg:#E7EDF0; --muted:#93A4AF; --line:rgba(120,150,190,.22); --edge:rgba(138,162,255,.36);
   --accent:#8AA2FF; color-scheme:dark;
-  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
-  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --display:DM,'Arial Narrow',Impact,sans-serif;
+  --body:DM,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -48,15 +48,17 @@ footer a{color:var(--muted)}
 footer a:hover{color:var(--fg)}
 /* phones and tablets: nothing under 12px, 44px tap targets */
 @media(max-width:899px),(max-height:500px) and (pointer:coarse){.mono,footer .wrap,nav a.l{font-size:.75rem}.mark,nav a.l{display:inline-flex;align-items:center;min-height:44px}footer a{display:inline-block;min-width:44px;min-height:44px;line-height:44px;text-align:center}}
-</style>
-</head>
+.mark img{width:clamp(120px,34vw,176px);height:auto} h1{line-height:1.05} </style>
+<style>
+footer .socialLinks{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin:0 auto 18px;max-width:100%;padding-bottom:14px;border-bottom:1px solid #aec4ff40}
+footer .socialLinks a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#e7edff;font:600 14px/1.35 DM,system-ui,sans-serif;text-decoration:none;letter-spacing:normal}
+footer .socialLinks span{color:#9cb7ff}footer .socialLinks a:hover,footer .socialLinks a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){footer .socialLinks{justify-content:center;gap:0 16px}}
+</style></head>
 <body>
 <header class="wrap">
   <nav aria-label="Main">
-    <a class="mark" href="/" aria-label="Sterzo home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5"/><path d="M6 32H23 M41 32H58 M32 41V58" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 4V15" stroke="#8AA2FF" stroke-width="6"/></svg>
-      <span>Sterzo<i>.</i></span>
-    </a>
+    <a class="mark" href="/" aria-label="Sterzo home"><img src="/assets/sterzo.svg" width="176" height="32" alt="Sterzo Systems"></a>
     <a class="l" href="/">Back to Sterzo</a>
   </nav>
 </header>
@@ -64,7 +66,7 @@ footer a:hover{color:var(--fg)}
 <article>
   <div class="mono">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="mono">Effective date: December 1, 2026 · Last updated: December 2, 2026</p>
+  <p class="mono">Effective date: December 1, 2026 · Last updated: December 27, 2026</p>
 
   <p>Sterzo Systems, LLC ("Sterzo", "we", "us") is a Florida company that makes software for car dealerships and repair shops. This policy explains what information we collect through sterzo.app, why, and what choices you have. Questions: <a href="mailto:hello@sterzo.app">hello@sterzo.app</a>.</p>
 
@@ -78,8 +80,8 @@ footer a:hover{color:var(--fg)}
   </ul>
 
   <h2>What this policy covers</h2>
-  <p>This policy covers the sterzo.app website and the request and booking forms we link to from it. It also covers the text messages Sterzo sends, and how we handle texts sent through our Ruota software for a dealership, and what Ruota sends to our AI provider (see "Text messages").</p>
-  <p>Otherwise it does not cover the Ruota and Rifinito apps that dealerships use, which are covered by each dealership's agreement with us. It also does not cover any dealership's own website.</p>
+  <p>This policy covers the sterzo.app website and the request and booking forms we link to from it. It also covers the text messages Sterzo sends, and how we handle texts sent through our Sterzo Sales software for a dealership, and what Sterzo Sales sends to our AI provider (see "Text messages").</p>
+  <p>Otherwise it does not cover the Sterzo Sales and Rifinito apps that dealerships use, which are covered by each dealership's agreement with us. It also does not cover any dealership's own website.</p>
 
   <h2>What we collect</h2>
   <h3>Information you send us</h3>
@@ -119,16 +121,16 @@ footer a:hover{color:var(--fg)}
     <li>Reply STOP to stop at any time; we'll confirm once and send nothing more. Reply HELP for help, or email <a href="mailto:hello@sterzo.app">hello@sterzo.app</a>.</li>
     <li>Agreeing to texts is never required to get a demo or buy anything.</li>
   </ul>
-  <h3>Texts sent through Ruota for a dealership</h3>
+  <h3>Texts sent through Sterzo Sales for a dealership</h3>
   <ul>
-    <li>Car dealerships use our Ruota software to text their own customers. The dealership decides whom it texts, and its own privacy policy covers those texts.</li>
-    <li>A dealership can turn on Ruota's AI sales assistant. When it is on, the AI drafts replies to shoppers, such as answers about a car's listed details and setting up a visit, and a person at the dealership sends them. Price, trade and anything that needs a person go to the dealership's staff, and the dealership can turn the assistant off at any time.</li>
+    <li>Car dealerships use our Sterzo Sales software to text their own customers. The dealership decides whom it texts, and its own privacy policy covers those texts.</li>
+    <li>A dealership can turn on the AI sales assistant in Sterzo Sales. When it is on, the AI drafts replies to shoppers, such as answers about a car's listed details and setting up a visit, and a person at the dealership sends them. Price, trade and anything that needs a person go to the dealership's staff, and the dealership can turn the assistant off at any time.</li>
     <li>We handle the phone numbers and messages only to deliver them, read and score the dealership's leads, write replies the dealership has turned on, and keep the dealership's records, on the dealership's behalf. We don't use them for our own marketing.</li>
     <li>To stop texts from a dealership, reply STOP to that dealership's number.</li>
   </ul>
-  <h3>How Ruota uses AI for a dealership</h3>
+  <h3>How Sterzo Sales uses AI for a dealership</h3>
   <ul>
-    <li>Ruota sends some of a dealership's information to our AI provider, Anthropic, to read incoming leads, score them and write or suggest replies.</li>
+    <li>Sterzo Sales sends some of a dealership's information to our AI provider, Anthropic, to read incoming leads, score them and write or suggest replies.</li>
     <li>What it may send: lead emails from websites and lead providers, conversations with the customer (texts, emails and staff notes), and images of vehicle documents such as titles and invoices.</li>
     <li>These can include contact details, such as a name, phone number, email address or street address, including a previous owner's name and address on a vehicle document.</li>
     <li>Records of text-message consent and opt-in history are never sent to the AI.</li>
@@ -188,7 +190,7 @@ footer a:hover{color:var(--fg)}
   <p>Sterzo Systems, LLC · Florida, USA · <a href="mailto:hello@sterzo.app">hello@sterzo.app</a></p>
 </article>
 </main>
-<footer>
+<footer><div class="wrap"><div class="socialLinks" role="navigation" aria-label="Social media"><a href="https://www.facebook.com/profile.php?id=61597808192713" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/sterzosystems/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/michael-giordano-auto/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@lowmilemike" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@sterzosystems" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></div></div>
   <div class="wrap">
     <span>© 2026 Sterzo Systems, LLC</span>
     <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>

@@ -207,7 +207,7 @@ function follow(){
  <div class="ticks">${['Before','Visit','After','Next day'].map((x,i)=>cmd('tick-'+i,x,'tickLabel')).join('')}</div></div>
  <div class="taskBox"><div id="task" aria-live="polite"></div><button type="button" id="log" class="log" data-action="log"></button></div>
  <p class="micro">Skip the call and try “Next day” to see what’s overdue.</p>`+
- controls(action('recon','Try Rifinito'));
+ controls(action('recon','Try Sterzo Recon'));
 }
 const stages=['Check-in','Detail','Photos','On lot'],jobs=['Waiting on a VIN scan and damage check.','Interior cleaning is holding up photos.','Still needs interior photos before it goes on the lot.','Prep is complete. The car is ready to show.'];
 function recon(){
@@ -218,8 +218,8 @@ function recon(){
  controls(action(S.stage===3?'finish':'move',['Send to detail','Send to photos','Move to lot','Finish tour'][S.stage]));
 }
 function finish(){
- const items=[[nameOf(),S.sent?['Call notes','Text preview','Email preview'][S.via]:'Sample shopper'],[slot(),S.booked?'Visit scheduled':'Example visit'],[chosen(),S.matched?(fits(S.car)?'Matched':'Backup'):'Example car'],['Follow-up',S.logged[3]?'Complete':S.logged[2]?'Call logged':'Call pending'],['Rifinito · Stock 582','On lot']];
- return title('Want to see this at your dealership?')+hint('Walk through Sterzo and Rifinito with us. We’ll show you how they fit your sales and recon process.')+
+ const items=[[nameOf(),S.sent?['Call notes','Text preview','Email preview'][S.via]:'Sample shopper'],[slot(),S.booked?'Visit scheduled':'Example visit'],[chosen(),S.matched?(fits(S.car)?'Matched':'Backup'):'Example car'],['Follow-up',S.logged[3]?'Complete':S.logged[2]?'Call logged':'Call pending'],['Sterzo Recon · Stock 582','On lot']];
+ return title('Want to see this at your dealership?')+hint('Walk through Sterzo Sales and Sterzo Recon with us. We’ll show you how they fit your sales and recon process.')+
  '<div class="recap">'+items.map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('')+'</div>'+
  cmd('booking','Book a demo '+icon('right'),'finishCta')+
  '<div class="otherWay">'+cmd('restart','Start over','')+cmd('done','Back to galaxy','')+'</div>';
@@ -242,7 +242,7 @@ function paintStep(dir=1,silent=false,focusKey=''){
    $('.paperBody').append(old);
    old.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-dir*19)+'px)'}],{duration:150,fill:'forwards',easing:'ease-out'}).onfinish=()=>old.remove();
  }
- $('#appname').textContent=menu||finalPage?'Sterzo':step===7?'Rifinito':'Sterzo';
+ $('#appname').textContent=menu||finalPage?'Sterzo':step===7?'Sterzo Recon':'Sterzo Sales';
  stepsButton.innerHTML=(menu?'Close':'Step '+step+' / 7')+icon('drop');
  stepsButton.setAttribute('aria-expanded',String(menu));
  stepsButton.setAttribute('aria-label',menu?'Close step menu':'Step '+step+' of 7. Choose another step');
@@ -382,7 +382,7 @@ const reelF=[
  '<div class="ticketF">'+badge('Text draft','Chris')+'<div class="quoteF">“Bring your trade and try the F-150 Friday at 10?”</div><div class="approvalF rise">'+tickF+'Text consent recorded</div></div>'],
  ['Sterzo','Own the follow-up.','Set appointments and track the next call.',
  '<div class="ticketF timeF">'+badge('Friday','Chris')+'<div class="apptF"><b>10:00</b> Test drive</div><div class="apptF rise"><b>11:00</b> Follow-up call</div></div>'],
- ['Rifinito','Trade in. Check in.','VIN scan, damage photos and recon job requests.',
+ ['Sterzo Recon','Trade in. Check in.','VIN scan, damage photos and recon job requests.',
  badge('Toyota 4Runner','Chris’s trade')+carF('suv',1)+'<div class="stopsF">'+['Intake','Detail','Photos','On lot'].map(t=>'<span class="rise">'+tickF+t+'</span>').join('')+'</div>'],
  ['Sterzo','Marketplace Helper','Prepare and track listings. You post on Facebook.',
  '<div class="ticketF listingF">'+badge('Marketplace','Listing draft')+carF('suv',1)+'<div class="approvalF rise">'+tickF+'4Runner · Ready to post</div></div>'],
@@ -392,11 +392,11 @@ const reelF=[
  '<div class="postF">'+badge('Organic post','Draft')+stillF('filmB')+'<div class="postText rise">Where would you take this 4Runner?</div></div>'],
  ['Meta ads','Manage paid ads.','Choose who sees the ad and approve the budget.',
  '<div class="adsF">'+stillF('filmC')+'<div><b>Meta campaign</b><span class="rise">Local shoppers</span><span class="rise">Budget review</span><strong class="rise">Approval needed</strong></div></div>'],
- ['Stima','Value the trade.','Appraisals for trade-ins and purchases.',
+ ['Sterzo Appraisals','Value the trade.','Appraisals for trade-ins and purchases.',
  roadF('Next buyer’s trade','Sedan','sedan',2,'Appraisal · 64,820 mi')],
  ['Desking','Compare payments.','See how a trade changes the deal.',
  '<div class="ticketF dealF">'+badge('Deal options','4Runner')+'<div class="choicesF"><span class="rise">With trade</span><span class="rise">No trade</span></div><div class="downF rise">Down payment  &nbsp; / &nbsp;  Loan term</div></div>'],
- ['Valvola','Run the service lane.','From repair order to customer approval.',
+ ['Sterzo Service','Run the service lane.','From repair order to customer approval.',
  slipF('Repair order','4Runner',[['Inspection','Technician'],['Approval','Customer']])],
  ['Sterzo Systems','One platform for the whole dealership.','Book a demo','<div class="endF">sterzo.app</div>']
 ].map((a,i)=>[a[0]+(i===12?'':' · '+(i<6?'Live':i<9?'Planned':'In development')),a[1],a[2],a[3],3000]);
@@ -433,7 +433,7 @@ function showScene(j,dir=1){
   }
  }
  const item=document.createElement('div');item.className='movieScene s'+j;
- item.innerHTML='<div class="filmCopy"><div class="filmTag">'+(j<6?tag.split(' · ')[0]:tag)+'</div><h2>'+head+'</h2><p>'+(j===12?'See Sterzo and Rifinito in action.':desc)+'</p></div><div class="filmVisual F">'+art+'</div>';
+ item.innerHTML='<div class="filmCopy"><div class="filmTag">'+(j<6?tag.split(' · ')[0]:tag)+'</div><h2>'+head+'</h2><p>'+(j===12?'See Sterzo Sales and Sterzo Recon in action.':desc)+'</p></div><div class="filmVisual F">'+art+'</div>';
  viewport.appendChild(item);
  if(move){
   item.animate([{transform:'translateX('+dir*100+'%)',opacity:.45},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.6,0,.23,1)'});
@@ -595,7 +595,7 @@ document.addEventListener('keydown',()=>document.body.classList.add('keyboard'))
 const frames=[
  ['lead','Sterzo · Shopper list','See who asked about this car and who wanted one like it.'],
  ['reply','Sterzo · Suggested text','Review the draft, make it yours and decide when to send it.'],
- ['checkin','Rifinito · Check-in','The roadmap connects appraisal and check-in. Today, record mileage, keys and damage at arrival.']
+ ['checkin','Sterzo Recon · Check-in','The roadmap connects appraisal and check-in. Today, record mileage, keys and damage at arrival.']
 ];
 let frameIndex=0,timer=null;
 const play=$('#watch'),skip=$('#skipShot'),film=$('.film');

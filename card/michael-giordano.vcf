@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Giordano;Michael;;;
+FN:Michael Giordano
+ORG:Sterzo Systems\, LLC
+TITLE:Founder
+TEL;TYPE=CELL,VOICE:+15614147765
+EMAIL;TYPE=INTERNET,WORK:michael@sterzo.app
+URL:https://sterzo.app/card
+END:VCARD
